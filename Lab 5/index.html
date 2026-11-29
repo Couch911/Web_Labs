@@ -41,27 +41,27 @@
 
         <section id="filters">
             <h2>Пошук та фільтрація</h2>
-            <form action="#" method="get">
-                <p>
-                    <label for="search-title">Назва фільму або серіалу:</label>
-                    <input type="search" id="search-title" name="search" placeholder="Наприклад, Матриця">
+            <form class="form" action="#" method="get">
+                <p class="form__group">
+                    <label class="form__label" for="search-title">Назва фільму або серіалу:</label>
+                    <input class="form__field" type="search" id="search-title" name="search" placeholder="Наприклад, Матриця">
                 </p>
-                <p>
-                    <label for="genre-select">Оберіть жанр:</label>
-                    <select id="genre-select" name="genre">
+                <p class="form__group">
+                    <label class="form__label" for="genre-select">Оберіть жанр:</label>
+                    <select class="form__field" id="genre-select" name="genre">
                         <option value="all">Усі жанри</option>
                         <option value="action">Бойовик</option>
                         <option value="scifi">Фантастика</option>
                         <option value="drama">Драма</option>
                     </select>
                 </p>
-                <p>
-                    <input type="checkbox" id="watched-only" name="watched">
-                    <label for="watched-only">Тільки переглянуті</label>
+                <p class="form__group">
+                    <input class="form__check" type="checkbox" id="watched-only" name="watched">
+                    <label class="form__check-label" for="watched-only">Тільки переглянуті</label>
                 </p>
-                <p>
-                    <button type="submit">Застосувати фільтри</button>
-                    <button type="reset">Очистити</button>
+                <p class="form__actions">
+                    <button class="button button--primary" type="submit">Застосувати фільтри</button>
+                    <button class="button button--secondary" type="reset">Очистити</button>
                 </p>
             </form>
         </section>

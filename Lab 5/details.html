@@ -124,55 +124,55 @@
             <h2 id="review-heading">Відгук</h2>
             <p>Поділіться враженнями від фільму «Інтерстеллар». Форма надсилається методом get, тож відповіді видно в адресному рядку.</p>
 
-            <form id="review-form" action="details.html" method="get">
-                <p>
-                    <label for="review-name">Ім'я</label>
-                    <input id="review-name" name="authorName" type="text" autocomplete="name" maxlength="50" aria-describedby="review-name-hint">
+            <form id="review-form" class="form" action="details.html" method="get">
+                <p class="form__group">
+                    <label class="form__label" for="review-name">Ім'я</label>
+                    <input class="form__field" id="review-name" name="authorName" type="text" autocomplete="name" maxlength="50" aria-describedby="review-name-hint">
                 </p>
-                <p id="review-name-hint">Необов'язково. До 50 символів.</p>
+                <p class="form__hint" id="review-name-hint">Необов'язково. До 50 символів.</p>
 
-                <p>
-                    <label for="review-email">Електронна пошта</label>
-                    <input id="review-email" name="email" type="email" autocomplete="email" required aria-describedby="review-email-hint">
+                <p class="form__group">
+                    <label class="form__label" for="review-email">Електронна пошта</label>
+                    <input class="form__field" id="review-email" name="email" type="email" autocomplete="email" required aria-describedby="review-email-hint">
                 </p>
-                <p id="review-email-hint">Обов'язково. Наприклад, name@example.com. Адреса не публікується.</p>
+                <p class="form__hint" id="review-email-hint">Обов'язково. Наприклад, name@example.com. Адреса не публікується.</p>
 
-                <p>
-                    <label for="review-phone">Телефон</label>
-                    <input id="review-phone" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="review-phone-hint">
+                <p class="form__group">
+                    <label class="form__label" for="review-phone">Телефон</label>
+                    <input class="form__field" id="review-phone" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="review-phone-hint">
                 </p>
-                <p id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</p>
+                <p class="form__hint" id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</p>
 
-                <fieldset>
-                    <legend>Оцінка фільму</legend>
-                    <p>
-                        <label><input type="radio" name="rating" value="1" required> 1</label>
-                        <label><input type="radio" name="rating" value="2"> 2</label>
-                        <label><input type="radio" name="rating" value="3"> 3</label>
-                        <label><input type="radio" name="rating" value="4"> 4</label>
-                        <label><input type="radio" name="rating" value="5"> 5</label>
+                <fieldset class="form__fieldset">
+                    <legend class="form__legend">Оцінка фільму</legend>
+                    <p class="form__radio-group">
+                        <label class="form__radio-label"><input class="form__check" type="radio" name="rating" value="1" required> 1</label>
+                        <label class="form__radio-label"><input class="form__check" type="radio" name="rating" value="2"> 2</label>
+                        <label class="form__radio-label"><input class="form__check" type="radio" name="rating" value="3"> 3</label>
+                        <label class="form__radio-label"><input class="form__check" type="radio" name="rating" value="4"> 4</label>
+                        <label class="form__radio-label"><input class="form__check" type="radio" name="rating" value="5"> 5</label>
                     </p>
                 </fieldset>
 
-                <p>
-                    <label for="review-recommend">Чи порадите фільм друзям</label>
-                    <input id="review-recommend" name="recommend" type="range" min="0" max="10" step="1" value="5" aria-describedby="review-recommend-hint">
+                <p class="form__group">
+                    <label class="form__label" for="review-recommend">Чи порадите фільм друзям</label>
+                    <input class="form__range" id="review-recommend" name="recommend" type="range" min="0" max="10" step="1" value="5" aria-describedby="review-recommend-hint">
                 </p>
-                <p id="review-recommend-hint">Від 0 (точно ні) до 10 (обов'язково пораджу). Повзунок завжди передає число.</p>
+                <p class="form__hint" id="review-recommend-hint">Від 0 (точно ні) до 10 (обов'язково пораджу). Повзунок завжди передає число.</p>
 
-                <p>
-                    <label for="review-comment">Коментар</label>
-                    <textarea id="review-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+                <p class="form__group">
+                    <label class="form__label" for="review-comment">Коментар</label>
+                    <textarea class="form__field" id="review-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
                 </p>
-                <p id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
+                <p class="form__hint" id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
 
-                <p>
-                    <input id="review-agree" name="agree" type="checkbox" value="true" required>
-                    <label for="review-agree">Погоджуюся з правилами публікації відгуку</label>
+                <p class="form__group">
+                    <input class="form__check" id="review-agree" name="agree" type="checkbox" value="true" required>
+                    <label class="form__check-label" for="review-agree">Погоджуюся з правилами публікації відгуку</label>
                 </p>
 
-                <p>
-                    <button type="submit">Надіслати відгук</button>
+                <p class="form__actions">
+                    <button class="button button--primary" type="submit">Надіслати відгук</button>
                 </p>
             </form>
         </section>
