@@ -1,5 +1,7 @@
+/* Порядок каскадних шарів */
 @layer reset, base, components, utilities;
 
+/* Скидання стандартних стилів */
 @layer reset {
   *,
   *::before,
@@ -25,6 +27,7 @@
   }
 }
 
+/* Дизайн токени */
 @layer base {
   :root {
     color-scheme: light dark;
@@ -55,6 +58,25 @@
     --shadow-card: 0 2px 8px rgb(0 0 0 / 0.08);
   }
 
+  /* Темна тема */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #11151d;
+      --color-surface: #181e29;
+      --color-surface-alt: #212938;
+      --color-text: #eef1f6;
+      --color-text-muted: #a6b0c3;
+      --color-accent: #60a5fa;
+      --color-accent-hover: #93c5fd;
+      --color-on-accent: #0f172a;
+      --color-border: #7c879b;
+      --color-focus: #2dd4bf;
+      --color-error: #f87171;
+      --shadow-card: 0 2px 10px rgb(0 0 0 / 0.45);
+    }
+  }
+
+  /* Базові стилі документа */
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
@@ -125,6 +147,7 @@
   }
 }
 
+/* Шапка і навігація */
 @layer components {
   .site-header {
     background-color: var(--color-surface);
@@ -202,6 +225,7 @@
     text-decoration-color: var(--color-accent);
   }
 
+  /* Основна область і крихти */
   .page-main {
     max-inline-size: 64rem;
     margin-inline: auto;
@@ -245,6 +269,7 @@
     max-inline-size: 65ch;
   }
 
+  /* Каталог і картки */
   .catalog-list {
     list-style: none;
     padding-inline-start: 0;
@@ -316,6 +341,7 @@
     color: var(--color-text-muted);
   }
 
+  /* Сторінка деталей і таблиці */
   .movie-details__figure {
     margin-inline: 0;
     margin-block: var(--space-m) var(--space-l);
@@ -390,6 +416,7 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Часті запитання і підвал */
   .faq-item {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -438,6 +465,7 @@
     padding-inline-start: 0;
   }
 
+  /* Форми та кнопки */
   .form {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
