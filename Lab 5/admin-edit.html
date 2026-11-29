@@ -10,27 +10,27 @@
 </head>
 <body>
 
-    <header>
-        <p><strong>Бондаренко Костянтин</strong></p>
-        <p>Студент факультету ЕлІТ СумДУ. Розробник каталогу фільмів та серіалів.</p>
-        <img src="photo.jpg" alt="Фото автора проєкту" width="200" fetchpriority="high">
+    <header class="site-header">
+        <p class="site-header__title"><strong>Бондаренко Костянтин</strong></p>
+        <p class="site-header__subtitle">Студент факультету ЕлІТ СумДУ. Розробник каталогу фільмів та серіалів.</p>
+        <img class="site-header__photo" src="photo.jpg" alt="Фото автора проєкту" width="200" fetchpriority="high">
     </header>
 
-    <nav aria-label="Основна навігація">
-        <h2>Головне меню</h2>
-        <ul>
-            <li><a href="index.html">Головна (Каталог)</a></li>
-            <li><a href="details.html">Деталі фільму (Інтерстеллар)</a></li>
-            <li><a href="about.html">Про проєкт та FAQ</a></li>
+    <nav class="site-nav" aria-label="Основна навігація">
+        <h2 class="site-nav__heading">Головне меню</h2>
+        <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Головна (Каталог)</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="details.html">Деталі фільму (Інтерстеллар)</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт та FAQ</a></li>
         </ul>
     </nav>
 
-    <main>
-        <nav aria-label="Хлібні крихти">
-            <h2>Шлях на сайті:</h2>
-            <ol>
-                <li><a href="admin.html">Адміністрування</a></li>
-                <li aria-current="page">Редагування: Інтерстеллар</li>
+    <main class="page-main">
+        <nav class="breadcrumbs" aria-label="Хлібні крихти">
+            <h2 class="breadcrumbs__heading">Шлях на сайті:</h2>
+            <ol class="breadcrumbs__list">
+                <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
+                <li class="breadcrumbs__item" aria-current="page">Редагування: Інтерстеллар</li>
             </ol>
         </nav>
 
@@ -115,14 +115,14 @@
         </section>
     </main>
 
-    <footer id="contacts">
+    <footer id="contacts" class="site-footer">
         <h2>Контакти</h2>
         <address>
             Автор проєкту: Бондаренко Костянтин, <a href="mailto:emailforwork@example.com">emailforwork@example.com</a>
         </address>
         <nav aria-label="Службова навігація">
-            <ul>
-                <li><a href="admin.html">Адміністрування</a></li>
+            <ul class="site-footer__list">
+                <li><a class="site-footer__link" href="admin.html">Адміністрування</a></li>
             </ul>
         </nav>
         <p>&copy; 2026 Бондаренко Костянтин. Сумський державний університет.</p>
