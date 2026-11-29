@@ -12,32 +12,24 @@
         <p>Студент факультету ЕлІТ СумДУ. Розробник каталогу фільмів та серіалів.</p>
         <img src="photo.jpg" alt="Фото Бондаренка Костянтина" width="200" fetchpriority="high">
     </header>
-    
-    <!-- ОНОВЛЕНА НАВІГАЦІЯ: Глобальна (між сторінками) та локальна (по цій сторінці) -->
-    <nav aria-label="Головна навігація сайту">
-        <h2>Головне меню</h2>
+    <!-- майбутні пункти для швидкої навігації -->
+    <nav>
+        <h2>Навігація по сайту</h2>
         <ul>
-            <!-- aria-current="page" вказує, що ми зараз знаходимося саме на цій сторінці -->
-            <li><a href="index.html" aria-current="page">Головна (Каталог)</a></li>
-            <li><a href="details.html">Деталі фільму (Інтерстеллар)</a></li>
-            <li><a href="about.html">Про проєкт та FAQ</a></li>
-        </ul>
-
-        <h3>Швидкий перехід по сторінці</h3>
-        <ul>
-            <li><a href="#about">Про розробника</a></li>
+            <li><a href="#about">Про проєкт</a></li>
             <li><a href="#filters">Фільтри</a></li>
             <li><a href="#catalog">Каталог фільмів</a></li>
             <li><a href="#contacts">Контакти</a></li>
         </ul>
     </nav>
-    
+    <!-- основна інформація -->
     <main>
         <article id="about">
             <h2>Про мене та цей проєкт</h2>
             <p>Ця сторінка створена як лабораторна робота для вивчення семантичної розмітки HTML5 без використання CSS. Тематика проєкту — каталог кіно.</p>
         </article>
 
+        <!-- Секція фільтрів -->
         <section id="filters">
             <h2>Пошук та фільтрація</h2>
             <form action="#" method="get">
@@ -65,16 +57,14 @@
             </form>
         </section>
 
+        <!-- Секція каталогу -->
         <section id="catalog">
             <h2>Каталог</h2>
             <ul>
                 <li>
                     <article>
-                        <!-- ОНОВЛЕНО: Назва та постер тепер є посиланнями на details.html -->
-                        <h3><a href="details.html">Інтерстеллар</a></h3>
-                        <a href="details.html">
-                            <img src="interstellar.jpg" srcset="interstellar-320w.jpg 320w, interstellar.jpg 800w" sizes="(max-width: 600px) 320px, 800px" alt="Постер фільму Інтерстеллар" width="200" loading="lazy">
-                        </a>
+                        <h3>Інтерстеллар</h3>
+                        <img src="interstellar.jpg" srcset="interstellar-320w.jpg 320w, interstellar.jpg 800w" sizes="(max-width: 600px) 320px, 800px" alt="Постер фільму Інтерстеллар" width="200" loading="lazy">
                         <p><strong>Жанр:</strong> Фантастика, Драма</p>
                         <p><strong>Рік:</strong> <time datetime="2014">2014</time></p>
                         <p><strong>Тривалість:</strong> <data value="169">169 хв</data></p>
