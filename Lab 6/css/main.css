@@ -414,9 +414,22 @@
   }
 
   /* Сторінка деталей і таблиці */
-  .movie-details__figure {
-    margin-inline: 0;
+  .movie-details__overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-l);
     margin-block: var(--space-m) var(--space-l);
+  }
+
+  .movie-details__figure {
+    flex: 0 1 18rem;
+    margin: 0;
+  }
+
+  .movie-details__specs {
+    flex: 1 1 22rem;
+    min-inline-size: 0;
   }
 
   .movie-details__caption {
@@ -430,29 +443,38 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
     padding: var(--space-m) var(--space-l);
-    margin-block: 0 var(--space-l);
+    margin-block: 0;
     max-inline-size: 65ch;
   }
 
-  .specs__term {
-    font-weight: 700;
-    color: var(--color-text-muted);
-    margin-block-start: var(--space-s);
-  }
-
-  .specs__term:first-child {
-    margin-block-start: 0;
-  }
-
-  .specs__value {
-    margin-inline-start: 0;
-    padding-block-end: var(--space-s);
+  .specs__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-s);
     border-block-end: 1px solid var(--color-surface-alt);
   }
 
-  .specs__value:last-child {
+  .specs__row:first-child {
+    padding-block-start: 0;
+  }
+
+  .specs__row:last-child {
     padding-block-end: 0;
     border-block-end: none;
+  }
+
+  .specs__term {
+    flex: 0 0 10rem;
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  .specs__value {
+    flex: 1 1 12rem;
+    margin: 0;
+    min-inline-size: 0;
   }
 
   .data-table {
