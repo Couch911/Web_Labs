@@ -650,28 +650,41 @@
     accent-color: var(--color-accent);
   }
 
+  .form__group--check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
   .form__check {
     accent-color: var(--color-accent);
     inline-size: 1.1em;
     block-size: 1.1em;
-    vertical-align: middle;
+    flex-shrink: 0;
   }
 
   .form__check-label {
     font-weight: 500;
-    vertical-align: middle;
   }
 
   .form__radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
     margin-block: 0;
   }
 
   .form__radio-label {
-    display: inline-block;
-    margin-inline-end: var(--space-m);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
   }
 
   .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
     margin-block: var(--space-l) 0;
   }
 
@@ -683,7 +696,13 @@
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
-    margin-inline-end: var(--space-s);
+  }
+
+  .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
   }
 
   .button--primary {
@@ -707,6 +726,7 @@
     background-color: var(--color-bg);
   }
 
+  /* Панель фільтрів */
   .filters-form {
     display: flex;
     flex-wrap: wrap;
@@ -747,6 +767,7 @@
     margin-inline-end: 0;
   }
 
+  /* Чипи категорій */
   .chips {
     flex: 1 1 100%;
     margin-block: 0;
