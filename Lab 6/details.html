@@ -11,19 +11,26 @@
 <body>
 
     <header class="site-header">
-        <p class="site-header__title"><strong>Бондаренко Костянтин</strong></p>
-        <p class="site-header__subtitle">Студент факультету ЕлІТ СумДУ. Розробник каталогу фільмів та серіалів.</p>
-        <img class="site-header__photo" src="photo.jpg" alt="Фото проекту" width="200" fetchpriority="high">
+        <div class="site-header__brand">
+            <img class="site-header__photo" src="photo.jpg" alt="Фото проекту" width="200" fetchpriority="high">
+            <div>
+                <p class="site-header__title"><strong>Бондаренко Костянтин</strong></p>
+                <p class="site-header__subtitle">Студент факультету ЕлІТ СумДУ. Розробник каталогу фільмів та серіалів.</p>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Основна навігація">
+            <h2 class="site-nav__heading">Головне меню</h2>
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Головна (Каталог)</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="details.html" aria-current="page">Деталі фільму (Інтерстеллар)</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт та FAQ</a></li>
+            </ul>
+        </nav>
+        <form class="site-header__search" action="index.html" method="get" role="search">
+            <input class="site-header__search-input" type="search" name="search" placeholder="Пошук у каталозі..." aria-label="Пошук у каталозі">
+            <button class="button button--primary" type="submit">Знайти</button>
+        </form>
     </header>
-    
-    <nav class="site-nav" aria-label="Основна навігація">
-        <h2 class="site-nav__heading">Головне меню</h2>
-        <ul class="site-nav__list">
-            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Головна (Каталог)</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="details.html" aria-current="page">Деталі фільму (Інтерстеллар)</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт та FAQ</a></li>
-        </ul>
-    </nav>
     
     <main class="page-main">
         <nav class="breadcrumbs" aria-label="Хлібні крихти">
