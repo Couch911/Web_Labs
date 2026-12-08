@@ -30,6 +30,7 @@
             <input class="site-header__search-input" type="search" name="search" placeholder="Пошук у каталозі..." aria-label="Пошук у каталозі">
             <button class="button button--primary" type="submit">Знайти</button>
         </form>
+        <p class="site-header__favorites" aria-live="polite">У вибраному: 0 позицій</p>
     </header>
 
     <nav class="page-nav" aria-label="На цій сторінці">
@@ -88,116 +89,37 @@
 
         <section id="catalog">
             <h2>Каталог</h2>
-            <ul class="catalog-list">
+            <noscript>
+                <p class="catalog-list__empty">Для відображення каталогу увімкніть JavaScript у налаштуваннях браузера.</p>
+            </noscript>
+            <ul class="catalog-list"></ul>
+            <template id="card-template">
                 <li class="catalog-list__item">
                     <article class="card">
-                        <h3 class="card__title"><a href="details.html">Інтерстеллар</a></h3>
-                        <a href="details.html">
-                            <img class="card__image" src="interstellar.jpg" srcset="interstellar-320w.jpg 320w, interstellar.jpg 800w" sizes="(max-width: 600px) 320px, 800px" alt="Постер фільму Інтерстеллар" width="200" loading="lazy">
+                        <h3 class="card__title"><a class="card__title-link" href="details.html">Назва</a></h3>
+                        <a class="card__image-link" href="details.html">
+                            <img class="card__image" src="interstellar.jpg" alt="" width="200" loading="lazy">
                         </a>
                         <div class="card__tags">
-                            <p class="card__genre"><strong>Жанр:</strong> Фантастика, Драма</p>
-                            <p class="card__status"><input type="checkbox" id="watch1" checked disabled> <label for="watch1">Переглянуто</label></p>
+                            <p class="card__genre"></p>
+                            <p class="card__status"></p>
                         </div>
-                        <p class="card__meta"><strong>Рік:</strong> <time datetime="2014">2014</time></p>
-                        <p class="card__summary"><strong>Сюжет:</strong> Команда дослідників вирушає крізь червоточину в просторі, щоб знайти новий дім для людства.</p>
+                        <p class="card__meta"><strong>Рік:</strong> <time class="card__year" datetime=""></time></p>
+                        <div class="card__body">
+                            <p class="card__summary"></p>
+                            <p class="card__description" hidden></p>
+                        </div>
                         <div class="card__footer">
-                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value="169">169 хв</data></p>
+                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value=""></data></p>
                             <a class="card__link" href="details.html">Детальніше</a>
+                            <div class="card__actions">
+                                <button class="button button--secondary button--small" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+                                <button class="button button--secondary button--small" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+                            </div>
                         </div>
                     </article>
                 </li>
-                <li class="catalog-list__item">
-                    <article class="card">
-                        <h3 class="card__title"><a href="details.html">Матриця</a></h3>
-                        <a href="details.html">
-                            <img class="card__image" src="matrix.jpg" srcset="matrix-320w.jpg 320w, matrix.jpg 800w" sizes="(max-width: 600px) 320px, 800px" alt="Постер фільму Матриця" width="200" loading="lazy">
-                        </a>
-                        <div class="card__tags">
-                            <p class="card__genre"><strong>Жанр:</strong> Фантастика, Бойовик</p>
-                            <p class="card__status"><input type="checkbox" id="watch2" checked disabled> <label for="watch2">Переглянуто</label></p>
-                        </div>
-                        <p class="card__meta"><strong>Рік:</strong> <time datetime="1999">1999</time></p>
-                        <p class="card__summary"><strong>Сюжет:</strong> Хакер Нео дізнається, що його світ — це віртуальна ілюзія, створена машинами.</p>
-                        <div class="card__footer">
-                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value="136">136 хв</data></p>
-                            <a class="card__link" href="details.html">Детальніше</a>
-                        </div>
-                    </article>
-                </li>
-                <li class="catalog-list__item">
-                    <article class="card">
-                        <h3 class="card__title"><a href="details.html">Дюна</a></h3>
-                        <a href="details.html">
-                            <img class="card__image" src="dune.jpg" srcset="dune-320w.jpg 320w, dune.jpg 800w" sizes="(max-width: 600px) 320px, 800px" alt="Постер фільму Дюна" width="200" loading="lazy">
-                        </a>
-                        <div class="card__tags">
-                            <p class="card__genre"><strong>Жанр:</strong> Фантастика, Пригоди</p>
-                            <p class="card__status"><input type="checkbox" id="watch3" disabled> <label for="watch3">Переглянуто</label></p>
-                        </div>
-                        <p class="card__meta"><strong>Рік:</strong> <time datetime="2021">2021</time></p>
-                        <p class="card__summary"><strong>Сюжет:</strong> Пол Атрід вирушає на найнебезпечнішу планету у всесвіті, щоб забезпечити майбутнє своєї родини.</p>
-                        <div class="card__footer">
-                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value="155">155 хв</data></p>
-                            <a class="card__link" href="details.html">Детальніше</a>
-                        </div>
-                    </article>
-                </li>
-                <li class="catalog-list__item">
-                    <article class="card">
-                        <h3 class="card__title"><a href="details.html">Чорнобиль (Серіал)</a></h3>
-                        <a href="details.html">
-                            <img class="card__image" src="chernobyl.jpg" srcset="chernobyl-320w.jpg 320w, chernobyl.jpg 800w" sizes="(max-width: 600px) 320px, 800px" alt="Постер серіалу Чорнобиль" width="200" loading="lazy">
-                        </a>
-                        <div class="card__tags">
-                            <p class="card__genre"><strong>Жанр:</strong> Драма, Історія</p>
-                            <p class="card__status"><input type="checkbox" id="watch4" checked disabled> <label for="watch4">Переглянуто</label></p>
-                        </div>
-                        <p class="card__meta"><strong>Рік:</strong> <time datetime="2019">2019</time></p>
-                        <p class="card__summary"><strong>Сюжет:</strong> Історія аварії на Чорнобильській АЕС та людей, які намагалися мінімізувати її наслідки.</p>
-                        <div class="card__footer">
-                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value="330">330 хв (5 серій)</data></p>
-                            <a class="card__link" href="details.html">Детальніше</a>
-                        </div>
-                    </article>
-                </li>
-                <li class="catalog-list__item">
-                    <article class="card">
-                        <h3 class="card__title"><a href="details.html">Той, хто біжить по лезу 2049</a></h3>
-                        <a href="details.html">
-                            <img class="card__image" src="bladerunner.jpg" srcset="bladerunner-320w.jpg 320w, bladerunner.jpg 800w" sizes="(max-width: 600px) 320px, 800px" alt="Постер фільму Той, хто біжить по лезу 2049" width="200" loading="lazy">
-                        </a>
-                        <div class="card__tags">
-                            <p class="card__genre"><strong>Жанр:</strong> Фантастика, Трилер</p>
-                            <p class="card__status"><input type="checkbox" id="watch5" disabled> <label for="watch5">Переглянуто</label></p>
-                        </div>
-                        <p class="card__meta"><strong>Рік:</strong> <time datetime="2017">2017</time></p>
-                        <p class="card__summary"><strong>Сюжет:</strong> Офіцер поліції розкриває таємницю, яка може занурити залишки суспільства в хаос.</p>
-                        <div class="card__footer">
-                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value="164">164 хв</data></p>
-                            <a class="card__link" href="details.html">Детальніше</a>
-                        </div>
-                    </article>
-                </li>
-                <li class="catalog-list__item">
-                    <article class="card">
-                        <h3 class="card__title"><a href="details.html">Аватар</a></h3>
-                        <a href="details.html">
-                            <img class="card__image" src="avatar.jpg" srcset="avatar-320w.jpg 320w, avatar.jpg 800w" sizes="(max-width: 600px) 320px, 800px" alt="Постер фільму Аватар" width="200" loading="lazy">
-                        </a>
-                        <div class="card__tags">
-                            <p class="card__genre"><strong>Жанр:</strong> Фантастика, Бойовик</p>
-                            <p class="card__status"><input type="checkbox" id="watch6" checked disabled> <label for="watch6">Переглянуто</label></p>
-                        </div>
-                        <p class="card__meta"><strong>Рік:</strong> <time datetime="2009">2009</time></p>
-                        <p class="card__summary"><strong>Сюжет:</strong> Морський піхотинець на візку відправляється на Пандору і опиняється між двома світами.</p>
-                        <div class="card__footer">
-                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value="162">162 хв</data></p>
-                            <a class="card__link" href="details.html">Детальніше</a>
-                        </div>
-                    </article>
-                </li>
-            </ul>
+            </template>
         </section>
 
         <aside class="fact-box">
@@ -219,5 +141,6 @@
         <p>&copy; 2026 Бондаренко Костянтин. Сумський державний університет.</p>
     </footer>
 
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
