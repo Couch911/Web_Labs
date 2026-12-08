@@ -54,19 +54,19 @@
                 <fieldset class="form__fieldset">
                     <legend class="form__legend">Основні дані</legend>
 
-                    <p class="form__group">
+                    <div class="form__group">
                         <label class="form__label" for="item-title">Назва</label>
                         <input class="form__field" id="item-title" name="title" type="text" value="Інтерстеллар" required minlength="2" maxlength="100" aria-describedby="item-title-hint">
-                    </p>
-                    <p class="form__hint" id="item-title-hint">Від 2 до 100 символів.</p>
+                        <p class="form__hint" id="item-title-hint">Від 2 до 100 символів.</p>
+                    </div>
 
-                    <p class="form__group">
+                    <div class="form__group">
                         <label class="form__label" for="item-code">Код у каталозі</label>
                         <input class="form__field" id="item-code" name="code" type="text" value="FM-001" required pattern="(FM|SR)-[0-9]{3}" aria-describedby="item-code-hint">
-                    </p>
-                    <p class="form__hint" id="item-code-hint">FM (фільм) або SR (серіал), дефіс і три цифри, наприклад FM-014.</p>
+                        <p class="form__hint" id="item-code-hint">FM (фільм) або SR (серіал), дефіс і три цифри, наприклад FM-014.</p>
+                    </div>
 
-                    <p class="form__group">
+                    <div class="form__group">
                         <label class="form__label" for="item-category">Категорія</label>
                         <select class="form__field" id="item-category" name="category" required>
                             <option value="">Оберіть категорію</option>
@@ -77,35 +77,35 @@
                             <option value="history">Історія</option>
                             <option value="thriller">Трилер</option>
                         </select>
-                    </p>
+                    </div>
 
-                    <p class="form__group">
+                    <div class="form__group">
                         <label class="form__label" for="item-duration">Тривалість, хв</label>
                         <input class="form__field" id="item-duration" name="duration" type="number" value="169" required min="1" max="1000" step="1" inputmode="numeric" aria-describedby="item-duration-hint">
-                    </p>
-                    <p class="form__hint" id="item-duration-hint">Ціле число від 1 до 1000. Для серіалу вкажіть сумарну тривалість усіх серій.</p>
+                        <p class="form__hint" id="item-duration-hint">Ціле число від 1 до 1000. Для серіалу вкажіть сумарну тривалість усіх серій.</p>
+                    </div>
 
-                    <p class="form__group">
+                    <div class="form__group">
                         <label class="form__label" for="item-added">Дата додавання</label>
                         <input class="form__field" id="item-added" name="addedAt" type="date" value="2025-09-01" required min="2024-01-01" max="2026-12-31" aria-describedby="item-added-hint">
-                    </p>
-                    <p class="form__hint" id="item-added-hint">Дата від 01.01.2024 до 31.12.2026.</p>
+                        <p class="form__hint" id="item-added-hint">Дата від 01.01.2024 до 31.12.2026.</p>
+                    </div>
                 </fieldset>
 
                 <fieldset class="form__fieldset">
                     <legend class="form__legend">Опис і стан</legend>
 
-                    <p class="form__group">
+                    <div class="form__group">
                         <label class="form__label" for="item-poster">Постер</label>
                         <input class="form__field" id="item-poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="item-poster-hint">
-                    </p>
-                    <p class="form__hint" id="item-poster-hint">Файл JPG, PNG або WebP. Поточний постер: interstellar.jpg. Залиште поле порожнім, щоб його не змінювати.</p>
+                        <p class="form__hint" id="item-poster-hint">Файл JPG, PNG або WebP. Поточний постер: interstellar.jpg. Залиште поле порожнім, щоб його не змінювати.</p>
+                    </div>
 
-                    <p class="form__group">
+                    <div class="form__group">
                         <label class="form__label" for="item-description">Сюжет</label>
                         <textarea class="form__field" id="item-description" name="description" rows="4" cols="40" maxlength="500" aria-describedby="item-description-hint">Команда дослідників вирушає крізь червоточину в просторі, щоб знайти новий дім для людства.</textarea>
-                    </p>
-                    <p class="form__hint" id="item-description-hint">Не більше 500 символів.</p>
+                        <p class="form__hint" id="item-description-hint">Не більше 500 символів.</p>
+                    </div>
 
                     <p class="form__group form__group--check">
                         <input class="form__check" id="item-watched" name="watched" type="checkbox" value="true" checked>
