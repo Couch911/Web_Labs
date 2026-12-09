@@ -37,7 +37,7 @@
             <h2 class="breadcrumbs__heading">Шлях на сайті:</h2>
             <ol class="breadcrumbs__list">
                 <li class="breadcrumbs__item"><a href="index.html">Каталог</a></li>
-                <li class="breadcrumbs__item" aria-current="page">Інтерстеллар</li>
+                <li class="breadcrumbs__item" aria-current="page">Деталі</li>
             </ol>
         </nav>
 
@@ -51,61 +51,33 @@
             </ul>
         </nav>
 
-        <article id="movie-details" class="movie-details">
-            <h1>Інтерстеллар (2014)</h1>
-            
+        <noscript>
+            <p class="catalog-list__empty">Для перегляду деталей увімкніть JavaScript у налаштуваннях браузера.</p>
+        </noscript>
+
+        <article id="movie-details" class="movie-details"></article>
+
+        <template id="details-template">
+            <h1 class="movie-details__title"></h1>
+
             <div class="movie-details__overview">
                 <figure class="movie-details__figure">
-                    <picture>
-                        <source srcset="interstellar.webp" type="image/webp">
-                        <img src="interstellar.jpg" alt="Меттью Макконахі в скафандрі на тлі космосу" width="300" height="450" fetchpriority="high">
-                    </picture>
-                    <figcaption class="movie-details__caption">Постер фільму «Інтерстеллар»</figcaption>
+                    <img class="movie-details__img" src="interstellar.jpg" alt="" width="300" height="450" fetchpriority="high">
+                    <figcaption class="movie-details__caption"></figcaption>
                 </figure>
 
                 <section class="movie-details__specs" aria-labelledby="characteristics">
                     <h2 id="characteristics">Характеристики</h2>
-                    <dl class="specs">
-                        <div class="specs__row">
-                            <dt class="specs__term">Категорія:</dt>
-                            <dd class="specs__value">Фільм</dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Режисер:</dt>
-                            <dd class="specs__value">Крістофер Нолан</dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Жанр:</dt>
-                            <dd class="specs__value">Фантастика, Драма, Пригоди</dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">У головних ролях:</dt>
-                            <dd class="specs__value">Меттью Макконахі, Енн Гетевей, Джессіка Честейн</dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Дата виходу:</dt>
-                            <dd class="specs__value"><time datetime="2014-11-06">6 листопада 2014</time></dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Тривалість:</dt>
-                            <dd class="specs__value"><data value="169">169 хвилин</data></dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Стан:</dt>
-                            <dd class="specs__value">Переглянуто</dd>
-                        </div>
-                    </dl>
+                    <dl class="specs"></dl>
                 </section>
             </div>
 
             <h2 id="description">Опис</h2>
-            <p><strong>Інтерстеллар</strong> — науково-фантастична драма режисера Крістофера Нолана.</p>
-            <p>Дія розгортається <em>у недалекому майбутньому</em>, коли Земля стає непридатною для життя через глобальні кліматичні зміни та хвороби рослин.</p>
-            <p>Науковий консультант фільму — фізик <abbr title="Кіп Торн">К. Торн</abbr>.</p>
+            <p class="movie-details__description"></p>
 
             <h2 id="editions">Видання</h2>
             <table class="data-table">
-                <caption class="data-table__caption">Порівняння видань фільму "Інтерстеллар"</caption>
+                <caption class="data-table__caption"></caption>
                 <thead>
                     <tr>
                         <th scope="col">Формат</th>
@@ -114,30 +86,11 @@
                         <th class="data-table__num" scope="col">Ціна (ГРН)</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row">Цифрова копія </th>
-                        <td>720p</td>
-                        <td>Так</td>
-                        <td class="data-table__num">49.99</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Blu-Ray</th>
-                        <td>1080p</td>
-                        <td>Так</td>
-                        <td class="data-table__num">94.99</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">4K UHD + Blu-Ray</th>
-                        <td>2160p (4K)</td>
-                        <td>Так</td>
-                        <td class="data-table__num">124.99</td>
-                    </tr>
-                </tbody>
+                <tbody class="data-table__body"></tbody>
             </table>
-            
+
             <p><a href="index.html">Повернутися до каталогу</a></p>
-        </article>
+        </template>
 
         <section id="review" aria-labelledby="review-heading">
             <h2 id="review-heading">Відгук</h2>
@@ -210,5 +163,6 @@
         <p>&copy; 2026 Бондаренко Костянтин. Сумський державний університет.</p>
     </footer>
 
+    <script type="module" src="js/details-page.js"></script>
 </body>
 </html>
