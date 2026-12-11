@@ -8,10 +8,18 @@ const dateFormatter = new Intl.DateTimeFormat('uk-UA', {
   timeZone: 'UTC',
 });
 
+const durationFormatter = new Intl.NumberFormat('uk-UA', {
+  maximumFractionDigits: 1,
+});
+
 const pluralRules = new Intl.PluralRules('uk-UA');
 
 export function formatPrice(amount) {
   return currencyFormatter.format(amount);
+}
+
+export function formatDuration(minutes) {
+  return `${durationFormatter.format(minutes)} хв`;
 }
 
 export function formatDate(isoDate) {
