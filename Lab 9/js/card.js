@@ -1,6 +1,7 @@
 import { buildDetailsUrl } from './format.js';
+import { createHighlightedText } from './highlight.js';
 
-export function createCard(item, template) {
+export function createCard(item, template, query = '') {
   const fragment = template.content.cloneNode(true);
   const listItem = fragment.firstElementChild;
   const card = listItem.querySelector('.card');
@@ -13,7 +14,7 @@ export function createCard(item, template) {
 
   const titleLink = card.querySelector('.card__title-link');
   titleLink.href = detailsUrl;
-  titleLink.textContent = item.title;
+  titleLink.replaceChildren(...createHighlightedText(item.title, query));
 
   const imageLink = card.querySelector('.card__image-link');
   imageLink.href = detailsUrl;
