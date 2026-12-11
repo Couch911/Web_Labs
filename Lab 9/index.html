@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Головна сторінка каталогу фільмів та серіалів. Пошук, фільтрація та перелік доступних для перегляду стрічок.">
+    <title>Каталог – Каталог фільмів та серіалів</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="site-header__brand">
+            <img class="site-header__photo" src="photo.jpg" alt="Фото проекту" width="200" fetchpriority="high">
+            <div>
+                <h1 class="site-header__title">Бондаренко Костянтин</h1>
+                <p class="site-header__subtitle">Студент факультету ЕлІТ СумДУ. Розробник каталогу фільмів та серіалів.</p>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Основна навігація">
+            <h2 class="site-nav__heading">Головне меню</h2>
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html" aria-current="page">Головна (Каталог)</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="details.html">Деталі фільму (Інтерстеллар)</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт та FAQ</a></li>
+            </ul>
+        </nav>
+        <form class="site-header__search" action="index.html" method="get" role="search">
+            <input class="site-header__search-input" type="search" name="search" placeholder="Пошук у каталозі..." aria-label="Пошук у каталозі">
+            <button class="button button--primary" type="submit">Знайти</button>
+        </form>
+        <p class="site-header__favorites" aria-live="polite">У вибраному: 0 позицій</p>
+    </header>
+
+    <nav class="page-nav" aria-label="На цій сторінці">
+        <h2 class="page-nav__heading">Швидкий перехід по сторінці</h2>
+        <ul class="page-nav__list">
+            <li class="page-nav__item"><a class="page-nav__link" href="#about">Про розробника</a></li>
+            <li class="page-nav__item"><a class="page-nav__link" href="#filters">Фільтри</a></li>
+            <li class="page-nav__item"><a class="page-nav__link" href="#catalog">Каталог фільмів</a></li>
+            <li class="page-nav__item"><a class="page-nav__link" href="#contacts">Контакти</a></li>
+        </ul>
+    </nav>
+    
+    <main class="page-main">
+        <article id="about" class="prose">
+            <h2>Про проєкт</h2>
+            <p>Вебзастосунок для перегляду, пошуку та впорядкування каталогу фільмів і серіалів із детальними описами, переліком видань та відгуками.</p>
+        </article>
+
+        <section id="filters">
+            <h2>Пошук та фільтрація</h2>
+            <form class="form filters-form" action="#" method="get">
+                <p class="form__group filters-form__search">
+                    <label class="form__label" for="search-title">Назва фільму або серіалу:</label>
+                    <input class="form__field" type="search" id="search-title" name="search" placeholder="Наприклад, Матриця">
+                </p>
+                <p class="form__group filters-form__sort">
+                    <label class="form__label" for="sort-select">Сортування:</label>
+                    <select class="form__field" id="sort-select" name="sort">
+                        <option value="default">За замовчуванням</option>
+                        <option value="year-desc">Спочатку новіші</option>
+                        <option value="duration-asc">За тривалістю</option>
+                    </select>
+                </p>
+                <fieldset class="form__fieldset chips">
+                    <legend class="form__legend">Категорія</legend>
+                    <div class="chips__list">
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="all" checked> Усі жанри</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="action"> Бойовик</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="scifi"> Фантастика</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="drama"> Драма</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="adventure"> Пригоди</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="history"> Історія</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="thriller"> Трилер</label>
+                    </div>
+                </fieldset>
+                <p class="form__group filters-form__check">
+                    <input class="form__check" type="checkbox" id="watched-only" name="watched">
+                    <label class="form__check-label" for="watched-only">Тільки переглянуті</label>
+                </p>
+                <p class="form__actions filters-form__actions">
+                    <button class="button button--primary" type="submit">Застосувати фільтри</button>
+                    <button class="button button--secondary" type="reset">Очистити</button>
+                </p>
+            </form>
+        </section>
+
+        <section id="catalog">
+            <h2>Каталог</h2>
+            <noscript>
+                <p class="catalog-list__empty">Для відображення каталогу увімкніть JavaScript у налаштуваннях браузера.</p>
+            </noscript>
+            <ul class="catalog-list"></ul>
+            <template id="card-template">
+                <li class="catalog-list__item">
+                    <article class="card">
+                        <h3 class="card__title"><a class="card__title-link" href="details.html">Назва</a></h3>
+                        <a class="card__image-link" href="details.html">
+                            <img class="card__image" src="interstellar.jpg" alt="" width="200" loading="lazy">
+                        </a>
+                        <div class="card__tags">
+                            <p class="card__genre"></p>
+                            <p class="card__status"></p>
+                        </div>
+                        <p class="card__meta"><strong>Рік:</strong> <time class="card__year" datetime=""></time></p>
+                        <div class="card__body">
+                            <p class="card__summary"></p>
+                            <p class="card__description" hidden></p>
+                        </div>
+                        <div class="card__footer">
+                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value=""></data></p>
+                            <a class="card__link" href="details.html">Детальніше</a>
+                            <div class="card__actions">
+                                <button class="button button--secondary button--small" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+                                <button class="button button--secondary button--small" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </template>
+        </section>
+
+        <aside class="fact-box">
+            <h2>Цікавий факт</h2>
+            <p>Сумарна тривалість усіх фільмів та серіалів у каталозі становить понад 23 години.</p>
+        </aside>
+    </main>
+
+    <footer id="contacts" class="site-footer">
+        <h2>Контакти</h2>
+        <address>
+            Автор проєкту: Бондаренко Костянтин, <a href="mailto:emailforwork@example.com">emailforwork@example.com</a>
+        </address>
+        <nav aria-label="Службова навігація">
+            <ul class="site-footer__list">
+                <li><a class="site-footer__link" href="admin.html">Адміністрування</a></li>
+            </ul>
+        </nav>
+        <p>&copy; 2026 Бондаренко Костянтин. Сумський державний університет.</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
