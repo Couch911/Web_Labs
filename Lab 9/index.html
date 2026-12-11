@@ -59,9 +59,10 @@
                 <p class="form__group filters-form__sort">
                     <label class="form__label" for="sort-select">Сортування:</label>
                     <select class="form__field" id="sort-select" name="sort">
-                        <option value="default">За замовчуванням</option>
-                        <option value="year-desc">Спочатку новіші</option>
-                        <option value="duration-asc">За тривалістю</option>
+                        <option value="title-asc">За назвою (А–Я)</option>
+                        <option value="duration-asc">За тривалістю (зростання)</option>
+                        <option value="duration-desc">За тривалістю (спадання)</option>
+                        <option value="date-desc">За датою (спочатку новіші)</option>
                     </select>
                 </p>
                 <fieldset class="form__fieldset chips">
@@ -74,6 +75,7 @@
                         <label class="chip"><input class="chip__input" type="radio" name="category" value="adventure"> Пригоди</label>
                         <label class="chip"><input class="chip__input" type="radio" name="category" value="history"> Історія</label>
                         <label class="chip"><input class="chip__input" type="radio" name="category" value="thriller"> Трилер</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="comedy"> Комедія</label>
                     </div>
                 </fieldset>
                 <p class="form__group filters-form__check">
