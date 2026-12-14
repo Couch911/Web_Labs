@@ -96,26 +96,32 @@
             <h2 id="review-heading">Відгук</h2>
             <p>Поділіться враженнями від фільму «Інтерстеллар». Форма надсилається методом get, тож відповіді видно в адресному рядку.</p>
 
+            <div class="form__summary" tabindex="-1" hidden></div>
+            <p class="form__success" aria-live="polite" hidden></p>
+
             <form id="review-form" class="form" action="details.html" method="get">
                 <div class="form__group">
                     <label class="form__label" for="review-name">Ім'я</label>
-                    <input class="form__field" id="review-name" name="authorName" type="text" autocomplete="name" maxlength="50" aria-describedby="review-name-hint">
+                    <input class="form__field" id="review-name" name="authorName" type="text" autocomplete="name" maxlength="50" aria-describedby="review-name-hint review-name-error">
                     <p class="form__hint" id="review-name-hint">Необов'язково. До 50 символів.</p>
+                    <p class="form__error" id="review-name-error"></p>
                 </div>
 
                 <div class="form__group">
                     <label class="form__label" for="review-email">Електронна пошта</label>
-                    <input class="form__field" id="review-email" name="email" type="email" autocomplete="email" required aria-describedby="review-email-hint">
+                    <input class="form__field" id="review-email" name="email" type="email" autocomplete="email" required aria-describedby="review-email-hint review-email-error">
                     <p class="form__hint" id="review-email-hint">Обов'язково. Наприклад, name@example.com. Адреса не публікується.</p>
+                    <p class="form__error" id="review-email-error"></p>
                 </div>
 
                 <div class="form__group">
                     <label class="form__label" for="review-phone">Телефон</label>
-                    <input class="form__field" id="review-phone" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="review-phone-hint">
+                    <input class="form__field" id="review-phone" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" data-pattern-message="Введіть номер у форматі +380 і 9 цифр" aria-describedby="review-phone-hint review-phone-error">
                     <p class="form__hint" id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</p>
+                    <p class="form__error" id="review-phone-error"></p>
                 </div>
 
-                <fieldset class="form__fieldset">
+                <fieldset class="form__fieldset" id="review-rating-group" aria-describedby="review-rating-error">
                     <legend class="form__legend">Оцінка фільму</legend>
                     <p class="form__radio-group">
                         <label class="form__radio-label"><input class="form__check" type="radio" name="rating" value="1" required> 1</label>
@@ -124,6 +130,7 @@
                         <label class="form__radio-label"><input class="form__check" type="radio" name="rating" value="4"> 4</label>
                         <label class="form__radio-label"><input class="form__check" type="radio" name="rating" value="5"> 5</label>
                     </p>
+                    <p class="form__error" id="review-rating-error"></p>
                 </fieldset>
 
                 <div class="form__group">
@@ -134,14 +141,16 @@
 
                 <div class="form__group">
                     <label class="form__label" for="review-comment">Коментар</label>
-                    <textarea class="form__field" id="review-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500" aria-describedby="review-comment-hint"></textarea>
+                    <textarea class="form__field" id="review-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500" aria-describedby="review-comment-hint review-comment-error"></textarea>
                     <p class="form__hint" id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
+                    <p class="form__error" id="review-comment-error"></p>
                 </div>
 
-                <p class="form__group form__group--check">
-                    <input class="form__check" id="review-agree" name="agree" type="checkbox" value="true" required>
+                <div class="form__group form__group--check">
+                    <input class="form__check" id="review-agree" name="agree" type="checkbox" value="true" required aria-describedby="review-agree-error">
                     <label class="form__check-label" for="review-agree">Погоджуюся з правилами публікації відгуку</label>
-                </p>
+                    <p class="form__error" id="review-agree-error"></p>
+                </div>
 
                 <p class="form__actions">
                     <button class="button button--primary" type="submit">Надіслати відгук</button>
@@ -164,5 +173,6 @@
     </footer>
 
     <script type="module" src="js/details-page.js"></script>
+    <script type="module" src="js/feedback.js"></script>
 </body>
 </html>
