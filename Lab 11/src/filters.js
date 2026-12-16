@@ -1,9 +1,4 @@
-export const DEFAULT_STATE = {
-  search: '',
-  category: 'all',
-  sort: 'title-asc',
-  watched: false,
-};
+import { DEFAULT_STATE } from './types/filter-state.js';
 
 export const CATEGORY_LABELS = {
   all: 'Усі жанри',

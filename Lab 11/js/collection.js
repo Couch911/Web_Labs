@@ -13,19 +13,19 @@ export function matchesQuery(item, normalizedQuery) {
 export function filterByQuery(items, query) {
     const needle = normalize(query);
     if (needle === '') {
-        return items;
+        return [...items];
     }
     return items.filter((item) => matchesQuery(item, needle));
 }
 export function filterByCategory(items, category) {
     if (!category || category === 'all') {
-        return items;
+        return [...items];
     }
     return items.filter((item) => item.category === category);
 }
 export function filterByWatched(items, watchedOnly) {
     if (!watchedOnly) {
-        return items;
+        return [...items];
     }
     return items.filter((item) => Boolean(item.watched));
 }
@@ -48,7 +48,7 @@ const COMPARATORS = {
     'date-desc': compareByDateDesc,
 };
 export function getComparator(sortKey) {
-    return COMPARATORS[sortKey] ?? compareByTitle;
+    return COMPARATORS[sortKey];
 }
 export function applyFilters(items, state) {
     const byQuery = filterByQuery(items, state.search);
@@ -79,10 +79,31 @@ export function calculateStats(items) {
         availableCount: acc.availableCount,
     };
 }
+function createEmptyCounts() {
+    return {
+        action: 0,
+        scifi: 0,
+        drama: 0,
+        adventure: 0,
+        history: 0,
+        thriller: 0,
+        comedy: 0,
+    };
+}
 export function countByCategory(items) {
-    return items.reduce((counts, item) => {
-        counts[item.category] = (counts[item.category] ?? 0) + 1;
-        return counts;
-    }, {});
+    const counts = createEmptyCounts();
+    for (const item of items) {
+        counts[item.category] += 1;
+    }
+    return counts;
+}
+export function findById(items, id) {
+    return items.find((item) => item.id === id);
+}
+export function lookupItem(items, id) {
+    const item = id === null ? undefined : findById(items, id);
+    return item === undefined
+        ? { status: 'not-found', id }
+        : { status: 'found', item };
 }
 //# sourceMappingURL=collection.js.map
