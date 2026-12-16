@@ -1,4 +1,6 @@
-export const catalogItems = [
+import type { MovieItem } from './types/movie.js';
+
+export const catalogItems: readonly MovieItem[] = [
   {
     id: 'fm-001',
     title: 'Інтерстеллар',
