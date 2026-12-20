@@ -8,16 +8,16 @@ import {
   validateForm,
 } from './form-validation.js';
 
-const form = requireElement('#review-form');
-const summaryEl = requireElement('#review .form__summary');
-const successEl = requireElement('#review .form__success');
+const form = requireElement('#review-form', HTMLFormElement);
+const summaryEl = requireElement('#review .form__summary', HTMLElement);
+const successEl = requireElement('#review .form__success', HTMLParagraphElement);
 
 attachFormValidation(form, {
   rules: FEEDBACK_RULES,
   getContext: () => ({}),
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', (event: SubmitEvent) => {
   event.preventDefault();
 
   const { isValid, errors } = validateForm(form, FEEDBACK_RULES, {});

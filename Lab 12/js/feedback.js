@@ -2,9 +2,9 @@ import { requireElement } from './dom.js';
 import { FEEDBACK_RULES } from './validators.js';
 import { formDataToFeedback } from './form-data.js';
 import { attachFormValidation, clearAllErrors, renderErrorSummary, validateForm, } from './form-validation.js';
-const form = requireElement('#review-form');
-const summaryEl = requireElement('#review .form__summary');
-const successEl = requireElement('#review .form__success');
+const form = requireElement('#review-form', HTMLFormElement);
+const summaryEl = requireElement('#review .form__summary', HTMLElement);
+const successEl = requireElement('#review .form__success', HTMLParagraphElement);
 attachFormValidation(form, {
     rules: FEEDBACK_RULES,
     getContext: () => ({}),

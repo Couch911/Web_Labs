@@ -1,4 +1,17 @@
+import { getFields, isFormField } from './form-fields.js';
 import { getNativeMessage } from './messages.js';
+export function buildRuleMap(rules) {
+    const map = new Map();
+    for (const [key, value] of Object.entries(rules)) {
+        if (value !== undefined) {
+            map.set(key, value);
+        }
+    }
+    return map;
+}
+export function getRules(ruleMap, name) {
+    return ruleMap.get(name) ?? [];
+}
 function getErrorContainer(field) {
     const group = field.closest('.form__group');
     if (group !== null) {
@@ -13,14 +26,14 @@ function getErrorContainer(field) {
 function getFieldLabel(field, form) {
     if (field.type === 'radio') {
         const legend = field.closest('.form__fieldset')?.querySelector('.form__legend');
-        if (legend !== null) {
-            return legend.textContent.trim();
+        if (legend !== null && legend !== undefined) {
+            return legend.textContent?.trim() ?? field.name;
         }
     }
     if (field.id) {
         const label = form.querySelector(`label[for="${CSS.escape(field.id)}"]`);
         if (label !== null) {
-            return label.textContent.trim();
+            return label.textContent?.trim() ?? field.name;
         }
     }
     return field.name;
@@ -34,13 +47,13 @@ function getTargetId(field) {
     }
     return field.id || '';
 }
-export function validateField(field, rules, context) {
+export function validateField(field, ruleMap, context) {
     field.setCustomValidity('');
     const nativeMessage = getNativeMessage(field);
     if (nativeMessage !== '') {
         return nativeMessage;
     }
-    const fieldRules = rules[field.name] ?? [];
+    const fieldRules = getRules(ruleMap, field.name);
     for (const rule of fieldRules) {
         const message = rule(field.value, context);
         if (message !== '') {
@@ -82,7 +95,7 @@ export function clearFieldError(field) {
 }
 export function hasShownError(field) {
     const errorEl = getErrorContainer(field);
-    return errorEl !== null && errorEl.textContent !== '';
+    return errorEl !== null && (errorEl.textContent ?? '') !== '';
 }
 export function renderErrorSummary(summaryEl, errors) {
     if (errors.length === 0) {
@@ -110,8 +123,8 @@ export function renderErrorSummary(summaryEl, errors) {
 function getValidatableFields(form) {
     const seenRadioNames = new Set();
     const fields = [];
-    for (const el of form.elements) {
-        if (el.disabled || el.tagName === 'FIELDSET' || el.tagName === 'BUTTON') {
+    for (const el of getFields(form)) {
+        if (el.disabled) {
             continue;
         }
         if (el.type === 'hidden' || el.type === 'submit' || el.type === 'reset' || el.type === 'button') {
@@ -128,10 +141,11 @@ function getValidatableFields(form) {
     return fields;
 }
 export function validateForm(form, rules, context) {
+    const ruleMap = buildRuleMap(rules);
     const fields = getValidatableFields(form);
     const errors = [];
     for (const field of fields) {
-        const message = validateField(field, rules, context);
+        const message = validateField(field, ruleMap, context);
         if (message !== '') {
             showFieldError(field, message);
             errors.push({
@@ -162,19 +176,23 @@ export function clearAllErrors(form, summaryEl) {
 }
 export function attachFormValidation(form, { rules, getContext, dependentFields = {} }) {
     form.noValidate = true;
+    const ruleMap = buildRuleMap(rules);
+    const dependentMap = new Map(Object.entries(dependentFields));
     function checkSingleField(field) {
-        const message = validateField(field, rules, getContext());
+        const message = validateField(field, ruleMap, getContext());
         if (message !== '') {
             showFieldError(field, message);
         }
         else {
             clearFieldError(field);
         }
-        const dependentName = dependentFields[field.name];
-        if (dependentName) {
-            const dependentField = form.elements[dependentName];
-            if (dependentField && hasShownError(dependentField)) {
-                const depMessage = validateField(dependentField, rules, getContext());
+        const dependentName = dependentMap.get(field.name);
+        if (dependentName !== undefined) {
+            const dependentField = form.elements.namedItem(dependentName);
+            if (dependentField instanceof Element
+                && isFormField(dependentField)
+                && hasShownError(dependentField)) {
+                const depMessage = validateField(dependentField, ruleMap, getContext());
                 if (depMessage !== '') {
                     showFieldError(dependentField, depMessage);
                 }
@@ -185,15 +203,21 @@ export function attachFormValidation(form, { rules, getContext, dependentFields 
         }
     }
     form.addEventListener('focusout', (event) => {
+        if (!(event.target instanceof Element) || !isFormField(event.target)) {
+            return;
+        }
         const field = event.target;
-        if (!field.name || field.type === 'checkbox' || field.type === 'radio' || field.tagName === 'SELECT') {
+        if (!field.name || field.type === 'checkbox' || field.type === 'radio' || field instanceof HTMLSelectElement) {
             return;
         }
         checkSingleField(field);
     });
     form.addEventListener('input', (event) => {
+        if (!(event.target instanceof Element) || !isFormField(event.target)) {
+            return;
+        }
         const field = event.target;
-        if (!field.name || field.type === 'checkbox' || field.type === 'radio' || field.tagName === 'SELECT') {
+        if (!field.name || field.type === 'checkbox' || field.type === 'radio' || field instanceof HTMLSelectElement) {
             return;
         }
         if (hasShownError(field)) {
@@ -201,11 +225,18 @@ export function attachFormValidation(form, { rules, getContext, dependentFields 
         }
     });
     form.addEventListener('change', (event) => {
+        if (!(event.target instanceof Element) || !isFormField(event.target)) {
+            return;
+        }
         const field = event.target;
         if (!field.name) {
             return;
         }
-        if (field.type === 'checkbox' || field.type === 'radio' || field.tagName === 'SELECT' || field.type === 'date' || field.type === 'file') {
+        if (field.type === 'checkbox'
+            || field.type === 'radio'
+            || field instanceof HTMLSelectElement
+            || field.type === 'date'
+            || field.type === 'file') {
             checkSingleField(field);
         }
     });
