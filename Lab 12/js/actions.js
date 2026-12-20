@@ -1,4 +1,8 @@
 import { pluralize } from './format.js';
+export const CARD_ACTIONS = ['favorite', 'toggle-description'];
+export function isCardAction(value) {
+    return CARD_ACTIONS.some((action) => action === value);
+}
 const POSITION_FORMS = {
     one: 'позиція',
     few: 'позиції',
@@ -17,7 +21,7 @@ function toggleDescription(button, card) {
         return;
     }
     const description = card.querySelector(`#${CSS.escape(descriptionId)}`);
-    if (description === null) {
+    if (!(description instanceof HTMLElement)) {
         return;
     }
     const isExpanded = button.getAttribute('aria-expanded') === 'true';
@@ -31,21 +35,37 @@ export function updateFavoritesCounter(catalogList, counterElement) {
     const word = pluralize(count, POSITION_FORMS);
     counterElement.textContent = `У вибраному: ${count} ${word}`;
 }
-export function handleCatalogClick(event, counterElement) {
+function runAction(action, button, card, list, counterElement) {
+    switch (action) {
+        case 'favorite':
+            toggleFavorite(button);
+            updateFavoritesCounter(list, counterElement);
+            break;
+        case 'toggle-description':
+            toggleDescription(button, card);
+            break;
+        default: {
+            const unreachable = action;
+            throw new Error(`Невідома дія ${String(unreachable)}`);
+        }
+    }
+}
+export function handleCatalogClick(event, list, counterElement) {
+    if (!(event.target instanceof Element)) {
+        return;
+    }
     const button = event.target.closest('[data-action]');
-    if (button === null || !event.currentTarget.contains(button)) {
+    if (!(button instanceof HTMLButtonElement)) {
+        return;
+    }
+    if (!list.contains(button)) {
         return;
     }
     const card = button.closest('.card');
-    if (card === null) {
+    const action = button.dataset.action;
+    if (card === null || !isCardAction(action)) {
         return;
     }
-    if (button.dataset.action === 'favorite') {
-        toggleFavorite(button);
-        updateFavoritesCounter(event.currentTarget, counterElement);
-    }
-    else if (button.dataset.action === 'toggle-description') {
-        toggleDescription(button, card);
-    }
+    runAction(action, button, card, list, counterElement);
 }
 //# sourceMappingURL=actions.js.map

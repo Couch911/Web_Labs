@@ -1,6 +1,14 @@
+import type { MovieItem } from './types/movie.js';
 import { createCard } from './card.js';
 
-export function createEmptyState(options = {}) {
+export interface RenderCatalogOptions {
+  query?: string;
+  category?: string;
+  categoryLabel?: string;
+  totalCount?: number;
+}
+
+export function createEmptyState(options: RenderCatalogOptions = {}): HTMLLIElement {
   const { totalCount = 0, query = '', categoryLabel = '' } = options;
 
   const item = document.createElement('li');
@@ -35,7 +43,12 @@ export function createEmptyState(options = {}) {
   return item;
 }
 
-export function renderCatalog(items, container, template, options = {}) {
+export function renderCatalog(
+  items: readonly MovieItem[],
+  container: HTMLElement,
+  template: HTMLTemplateElement,
+  options: RenderCatalogOptions = {},
+): number {
   if (items.length === 0) {
     container.replaceChildren(createEmptyState(options));
     return 0;

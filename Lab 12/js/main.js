@@ -67,7 +67,7 @@ catalogList.addEventListener('click', (event) => {
         filtersForm.reset();
         return;
     }
-    handleCatalogClick(event, favoritesCounter);
+    handleCatalogClick(event, catalogList, favoritesCounter);
 });
 updatePage();
 //# sourceMappingURL=main.js.map
