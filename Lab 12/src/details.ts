@@ -1,13 +1,18 @@
+import type { Edition, MovieItem } from './types/movie.js';
+import { requireElement } from './dom.js';
 import { formatDate, formatPrice } from './format.js';
 
-export function findItemById(items, id) {
+export function findItemById(
+  items: readonly MovieItem[],
+  id: string | null,
+): MovieItem | null {
   if (!id) {
     return null;
   }
   return items.find((item) => item.id === id) ?? null;
 }
 
-function createSpecRow(termText, valueContent) {
+function createSpecRow(termText: string, valueContent: string | HTMLElement): HTMLDivElement {
   const row = document.createElement('div');
   row.className = 'specs__row';
 
@@ -27,7 +32,7 @@ function createSpecRow(termText, valueContent) {
   return row;
 }
 
-function createEditionRow(edition) {
+function createEditionRow(edition: Edition): HTMLTableRowElement {
   const tr = document.createElement('tr');
 
   const th = document.createElement('th');
@@ -48,7 +53,10 @@ function createEditionRow(edition) {
   return tr;
 }
 
-export function renderNotFound(container, breadcrumbCurrent) {
+export function renderNotFound(
+  container: HTMLElement,
+  breadcrumbCurrent: HTMLElement,
+): void {
   document.title = 'Позицію не знайдено – Каталог фільмів та серіалів';
   breadcrumbCurrent.textContent = 'Позицію не знайдено';
 
@@ -72,19 +80,26 @@ export function renderNotFound(container, breadcrumbCurrent) {
   container.replaceChildren(box);
 }
 
-export function renderDetails(item, container, template, breadcrumbCurrent) {
+export function renderDetails(
+  item: MovieItem,
+  container: HTMLElement,
+  template: HTMLTemplateElement,
+  breadcrumbCurrent: HTMLElement,
+): void {
   document.title = `${item.title} – Каталог фільмів та серіалів`;
   breadcrumbCurrent.textContent = item.title;
 
-  const fragment = template.content.cloneNode(true);
+  const fragment = document.importNode(template.content, true);
 
-  fragment.querySelector('.movie-details__title').textContent = `${item.title} (${item.year})`;
+  requireElement('.movie-details__title', HTMLHeadingElement, fragment)
+    .textContent = `${item.title} (${item.year})`;
 
-  const image = fragment.querySelector('.movie-details__img');
+  const image = requireElement('.movie-details__img', HTMLImageElement, fragment);
   image.src = item.poster;
   image.alt = item.posterAlt;
 
-  fragment.querySelector('.movie-details__caption').textContent = `Постер «${item.title}»`;
+  requireElement('.movie-details__caption', HTMLElement, fragment)
+    .textContent = `Постер «${item.title}»`;
 
   const timeEl = document.createElement('time');
   timeEl.dateTime = item.releaseDate;
@@ -99,7 +114,7 @@ export function renderDetails(item, container, template, breadcrumbCurrent) {
     statusText = item.watched ? 'Переглянуто' : 'Не переглянуто';
   }
 
-  const specsList = fragment.querySelector('.specs');
+  const specsList = requireElement('.specs', HTMLDListElement, fragment);
   specsList.replaceChildren(
     createSpecRow('Код:', item.code),
     createSpecRow('Режисер:', item.director),
@@ -110,10 +125,12 @@ export function renderDetails(item, container, template, breadcrumbCurrent) {
     createSpecRow('Стан:', statusText),
   );
 
-  fragment.querySelector('.movie-details__description').textContent = item.description;
-  fragment.querySelector('.data-table__caption').textContent = `Порівняння видань «${item.title}»`;
+  requireElement('.movie-details__description', HTMLParagraphElement, fragment)
+    .textContent = item.description;
+  requireElement('.data-table__caption', HTMLTableCaptionElement, fragment)
+    .textContent = `Порівняння видань «${item.title}»`;
 
-  const tbody = fragment.querySelector('.data-table__body');
+  const tbody = requireElement('.data-table__body', HTMLTableSectionElement, fragment);
   const editionRows = item.editions.map(createEditionRow);
   tbody.replaceChildren(...editionRows);
 

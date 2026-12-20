@@ -1,3 +1,4 @@
+import { requireElement } from './dom.js';
 import { formatDate, formatPrice } from './format.js';
 export function findItemById(items, id) {
     if (!id) {
@@ -57,12 +58,14 @@ export function renderNotFound(container, breadcrumbCurrent) {
 export function renderDetails(item, container, template, breadcrumbCurrent) {
     document.title = `${item.title} – Каталог фільмів та серіалів`;
     breadcrumbCurrent.textContent = item.title;
-    const fragment = template.content.cloneNode(true);
-    fragment.querySelector('.movie-details__title').textContent = `${item.title} (${item.year})`;
-    const image = fragment.querySelector('.movie-details__img');
+    const fragment = document.importNode(template.content, true);
+    requireElement('.movie-details__title', HTMLHeadingElement, fragment)
+        .textContent = `${item.title} (${item.year})`;
+    const image = requireElement('.movie-details__img', HTMLImageElement, fragment);
     image.src = item.poster;
     image.alt = item.posterAlt;
-    fragment.querySelector('.movie-details__caption').textContent = `Постер «${item.title}»`;
+    requireElement('.movie-details__caption', HTMLElement, fragment)
+        .textContent = `Постер «${item.title}»`;
     const timeEl = document.createElement('time');
     timeEl.dateTime = item.releaseDate;
     timeEl.textContent = formatDate(item.releaseDate);
@@ -73,11 +76,13 @@ export function renderDetails(item, container, template, breadcrumbCurrent) {
     if (item.available) {
         statusText = item.watched ? 'Переглянуто' : 'Не переглянуто';
     }
-    const specsList = fragment.querySelector('.specs');
+    const specsList = requireElement('.specs', HTMLDListElement, fragment);
     specsList.replaceChildren(createSpecRow('Код:', item.code), createSpecRow('Режисер:', item.director), createSpecRow('Жанр:', item.categoryLabel), createSpecRow('У головних ролях:', item.cast), createSpecRow('Дата виходу:', timeEl), createSpecRow('Тривалість:', durationEl), createSpecRow('Стан:', statusText));
-    fragment.querySelector('.movie-details__description').textContent = item.description;
-    fragment.querySelector('.data-table__caption').textContent = `Порівняння видань «${item.title}»`;
-    const tbody = fragment.querySelector('.data-table__body');
+    requireElement('.movie-details__description', HTMLParagraphElement, fragment)
+        .textContent = item.description;
+    requireElement('.data-table__caption', HTMLTableCaptionElement, fragment)
+        .textContent = `Порівняння видань «${item.title}»`;
+    const tbody = requireElement('.data-table__body', HTMLTableSectionElement, fragment);
     const editionRows = item.editions.map(createEditionRow);
     tbody.replaceChildren(...editionRows);
     container.replaceChildren(fragment);
