@@ -43,6 +43,17 @@ export function createEmptyState(options: RenderCatalogOptions = {}): HTMLLIElem
   return item;
 }
 
+export function renderCatalogError(container: HTMLElement, messageText: string): void {
+  const item = document.createElement('li');
+  item.className = 'catalog-list__empty';
+
+  const message = document.createElement('p');
+  message.textContent = messageText;
+
+  item.append(message);
+  container.replaceChildren(item);
+}
+
 export function renderCatalog(
   items: readonly MovieItem[],
   container: HTMLElement,

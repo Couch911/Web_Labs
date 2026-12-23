@@ -30,6 +30,14 @@ export function createEmptyState(options = {}) {
     item.append(message, resetBtn);
     return item;
 }
+export function renderCatalogError(container, messageText) {
+    const item = document.createElement('li');
+    item.className = 'catalog-list__empty';
+    const message = document.createElement('p');
+    message.textContent = messageText;
+    item.append(message);
+    container.replaceChildren(item);
+}
 export function renderCatalog(items, container, template, options = {}) {
     if (items.length === 0) {
         container.replaceChildren(createEmptyState(options));
