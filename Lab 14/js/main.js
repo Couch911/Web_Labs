@@ -1,74 +1,61 @@
 import { DEFAULT_STATE } from './types/filter-state.js';
+import { REQUEST_TIMEOUT_MS, readDataSource } from './config.js';
 import { requireElement } from './dom.js';
-import { pluralize } from './format.js';
-import { applyFilters, calculateStats } from './collection.js';
-import { CATEGORY_LABELS, readFilterState } from './filters.js';
+import { applyFilters } from './collection.js';
+import { readFilterState } from './filters.js';
 import { debounce } from './debounce.js';
-import { renderCatalog, renderCatalogError } from './catalog.js';
-import { renderStats } from './stats.js';
-import { handleCatalogClick, updateFavoritesCounter } from './actions.js';
+import { handleCatalogClick } from './actions.js';
 import { isAbortError } from './errors.js';
 import { createLatestRequest, withTimeout } from './latest-request.js';
-import { createMockService, readMockOptions } from './mock-service.js';
-const REQUEST_TIMEOUT_MS = 5000;
-const POSITION_FORMS = {
-    one: 'позицію',
-    few: 'позиції',
-    many: 'позицій',
-    other: 'позиції',
-};
+import { createService } from './create-service.js';
+import { retry } from './retry.js';
+import { describeError, toListState } from './load-state.js';
+import { renderCatalogState } from './catalog-view.js';
 const filtersForm = requireElement('.filters-form', HTMLFormElement);
-const catalogList = requireElement('.catalog-list', HTMLUListElement);
-const cardTemplate = requireElement('#card-template', HTMLTemplateElement);
-const statsContainer = requireElement('.stats', HTMLDListElement);
-const resultsMessage = requireElement('.catalog-results', HTMLParagraphElement);
-const favoritesCounter = requireElement('.site-header__favorites', HTMLParagraphElement);
-const service = createMockService(readMockOptions(window.location.search));
+const view = {
+    list: requireElement('.catalog-list', HTMLUListElement),
+    cardTemplate: requireElement('#card-template', HTMLTemplateElement),
+    stats: requireElement('.stats', HTMLDListElement),
+    status: requireElement('.catalog-results', HTMLParagraphElement),
+    favoritesCounter: requireElement('.site-header__favorites', HTMLParagraphElement),
+    emptyBox: requireElement('.catalog-empty', HTMLElement),
+    emptyMessage: requireElement('.catalog-empty__message', HTMLParagraphElement),
+    errorBox: requireElement('.catalog-error', HTMLElement),
+    errorMessage: requireElement('.catalog-error__message', HTMLParagraphElement),
+    retryButton: requireElement('[data-action="retry-load"]', HTMLButtonElement),
+};
+const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 const nextSignal = createLatestRequest();
 let state = { ...DEFAULT_STATE };
 let loadedItems = [];
-function updateResultsMessage(count) {
-    const word = pluralize(count, POSITION_FORMS);
-    resultsMessage.textContent = `Показано ${count} ${word}`;
-}
 function renderCurrentView() {
     const filtered = applyFilters(loadedItems, state);
-    renderCatalog(filtered, catalogList, cardTemplate, {
-        query: state.search,
-        category: state.category,
-        categoryLabel: CATEGORY_LABELS[state.category],
-        totalCount: loadedItems.length,
-    });
-    renderStats(calculateStats(filtered), statsContainer);
-    updateResultsMessage(filtered.length);
-    updateFavoritesCounter(catalogList, favoritesCounter);
+    renderCatalogState(view, toListState(filtered), state, loadedItems.length);
 }
 async function loadCatalog(query) {
     const signal = nextSignal();
-    const timedSignal = withTimeout(signal, REQUEST_TIMEOUT_MS);
-    resultsMessage.textContent = 'Завантаження…';
-    catalogList.setAttribute('aria-busy', 'true');
+    renderCatalogState(view, { status: 'loading' }, state, loadedItems.length);
     try {
-        const items = query.trim() === ''
-            ? await service.getItems(timedSignal)
-            : await service.searchItems(query, timedSignal);
+        const items = await retry(() => {
+            const timedSignal = withTimeout(signal, REQUEST_TIMEOUT_MS);
+            return query.trim() === ''
+                ? service.getItems(timedSignal)
+                : service.searchItems(query, timedSignal);
+        }, {
+            attempts: 3,
+            baseDelayMs: 500,
+            signal,
+        });
         loadedItems = items;
-        catalogList.removeAttribute('aria-busy');
         renderCurrentView();
     }
     catch (error) {
         if (isAbortError(error) && signal.aborted) {
             return;
         }
-        catalogList.removeAttribute('aria-busy');
         console.error(error);
-        const isTimeout = error instanceof DOMException && error.name === 'TimeoutError';
-        const message = isTimeout
-            ? 'Час очікування відповіді вичерпано. Спробуйте оновити сторінку.'
-            : 'Не вдалося завантажити дані каталогу. Спробуйте ще раз.';
-        resultsMessage.textContent = message;
-        statsContainer.replaceChildren();
-        renderCatalogError(catalogList, message);
+        const info = describeError(error);
+        renderCatalogState(view, { status: 'error', message: info.message, canRetry: info.canRetry }, state, loadedItems.length);
     }
 }
 const handleSearchInput = debounce(() => {
@@ -101,16 +88,20 @@ filtersForm.addEventListener('reset', () => {
     state = { ...DEFAULT_STATE };
     void loadCatalog(state.search);
 });
-catalogList.addEventListener('click', (event) => {
+view.emptyBox.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) {
         return;
     }
     const resetButton = event.target.closest('[data-action="reset-filters"]');
-    if (resetButton !== null && catalogList.contains(resetButton)) {
+    if (resetButton !== null) {
         filtersForm.reset();
-        return;
     }
-    handleCatalogClick(event, catalogList, favoritesCounter);
+});
+view.retryButton.addEventListener('click', () => {
+    void loadCatalog(state.search);
+});
+view.list.addEventListener('click', (event) => {
+    handleCatalogClick(event, view.list, view.favoritesCounter);
 });
 void loadCatalog('');
 //# sourceMappingURL=main.js.map

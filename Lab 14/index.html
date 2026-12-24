@@ -96,6 +96,14 @@
             <noscript>
                 <p class="catalog-list__empty">Для відображення каталогу увімкніть JavaScript у налаштуваннях браузера.</p>
             </noscript>
+            <div class="catalog-empty catalog-list__empty" hidden>
+                <p class="catalog-empty__message"></p>
+                <button class="button button--secondary" type="button" data-action="reset-filters">Скинути фільтри</button>
+            </div>
+            <div class="catalog-error" role="alert" hidden>
+                <p class="catalog-error__message"></p>
+                <button class="button button--primary" type="button" data-action="retry-load" hidden>Спробувати ще раз</button>
+            </div>
             <ul class="catalog-list"></ul>
             <template id="card-template">
                 <li class="catalog-list__item">
