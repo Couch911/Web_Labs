@@ -1,7 +1,13 @@
-import { catalogItems } from './data.js';
 import { requireElement } from './dom.js';
-import { lookupItem } from './collection.js';
-import { renderDetails, renderNotFound } from './details.js';
+import { NotFoundError } from './errors.js';
+import { loadDetails } from './details-loader.js';
+import { createMockService, readMockOptions } from './mock-service.js';
+import {
+  renderDetails,
+  renderDetailsError,
+  renderDetailsLoading,
+  renderNotFound,
+} from './details.js';
 
 function readItemId(search: string): string | null {
   return new URLSearchParams(search).get('id');
@@ -9,18 +15,43 @@ function readItemId(search: string): string | null {
 
 const detailsContainer = requireElement('#movie-details', HTMLElement);
 const detailsTemplate = requireElement('#details-template', HTMLTemplateElement);
+const cardTemplate = requireElement('#card-template', HTMLTemplateElement);
 const breadcrumbCurrent = requireElement('.breadcrumbs__item[aria-current="page"]', HTMLElement);
 const reviewSection = requireElement('#review', HTMLElement);
 
-const result = lookupItem(catalogItems, readItemId(window.location.search));
+const service = createMockService(readMockOptions(window.location.search));
+const itemId = readItemId(window.location.search);
 
-switch (result.status) {
-  case 'not-found':
-    renderNotFound(detailsContainer, breadcrumbCurrent);
-    reviewSection.hidden = true;
-    break;
-  case 'found':
-    renderDetails(result.item, detailsContainer, detailsTemplate, breadcrumbCurrent);
+async function initDetailsPage(id: string): Promise<void> {
+  renderDetailsLoading(detailsContainer);
+  reviewSection.hidden = true;
+
+  const start = performance.now();
+  try {
+    const data = await loadDetails(service, id);
+    renderDetails(data, detailsContainer, detailsTemplate, cardTemplate, breadcrumbCurrent);
     reviewSection.hidden = false;
-    break;
+
+    const elapsed = Math.round(performance.now() - start);
+    console.log(`Сторінку деталей завантажено за ${elapsed} мс`);
+  } catch (error: unknown) {
+    console.error(error);
+    reviewSection.hidden = true;
+    if (error instanceof NotFoundError) {
+      renderNotFound(detailsContainer, breadcrumbCurrent);
+    } else {
+      renderDetailsError(
+        detailsContainer,
+        breadcrumbCurrent,
+        'Не вдалося завантажити дані позиції. Спробуйте оновити сторінку.',
+      );
+    }
+  }
+}
+
+if (itemId === null || itemId.trim() === '') {
+  renderNotFound(detailsContainer, breadcrumbCurrent);
+  reviewSection.hidden = true;
+} else {
+  void initDetailsPage(itemId);
 }

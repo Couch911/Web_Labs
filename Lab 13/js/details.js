@@ -1,3 +1,4 @@
+import { createCard } from './card.js';
 import { requireElement } from './dom.js';
 import { formatDate, formatPrice } from './format.js';
 export function findItemById(items, id) {
@@ -38,6 +39,67 @@ function createEditionRow(edition) {
     tr.append(th, resTd, subTd, priceTd);
     return tr;
 }
+function createReviewItem(review) {
+    const li = document.createElement('li');
+    li.className = 'reviews__item';
+    const meta = document.createElement('p');
+    meta.className = 'reviews__meta';
+    const author = document.createElement('strong');
+    author.textContent = review.author;
+    const time = document.createElement('time');
+    time.dateTime = review.createdAt;
+    time.textContent = formatDate(review.createdAt);
+    meta.append(author, ` · Оцінка: ${review.rating}/5 · `, time);
+    const comment = document.createElement('p');
+    comment.className = 'reviews__comment';
+    comment.textContent = review.comment;
+    li.append(meta, comment);
+    return li;
+}
+function renderReviews(reviews, container) {
+    if (reviews === null) {
+        const notice = document.createElement('p');
+        notice.className = 'catalog-list__empty';
+        notice.textContent = 'Відгуки тимчасово недоступні';
+        container.replaceChildren(notice);
+        return;
+    }
+    if (reviews.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'catalog-list__empty';
+        empty.textContent = 'Відгуків поки немає';
+        container.replaceChildren(empty);
+        return;
+    }
+    const list = document.createElement('ul');
+    list.className = 'reviews__items';
+    list.replaceChildren(...reviews.map(createReviewItem));
+    container.replaceChildren(list);
+}
+export function renderDetailsLoading(container) {
+    const loading = document.createElement('p');
+    loading.className = 'catalog-list__empty';
+    loading.setAttribute('role', 'status');
+    loading.textContent = 'Завантаження…';
+    container.replaceChildren(loading);
+}
+export function renderDetailsError(container, breadcrumbCurrent, messageText) {
+    document.title = 'Помилка завантаження – Каталог фільмів та серіалів';
+    breadcrumbCurrent.textContent = 'Помилка завантаження';
+    const box = document.createElement('div');
+    box.className = 'catalog-list__empty';
+    const heading = document.createElement('h1');
+    heading.textContent = 'Помилка завантаження';
+    const text = document.createElement('p');
+    text.textContent = messageText;
+    const backLink = document.createElement('a');
+    backLink.href = 'index.html';
+    backLink.textContent = 'Повернутися до каталогу';
+    const linkParagraph = document.createElement('p');
+    linkParagraph.append(backLink);
+    box.append(heading, text, linkParagraph);
+    container.replaceChildren(box);
+}
 export function renderNotFound(container, breadcrumbCurrent) {
     document.title = 'Позицію не знайдено – Каталог фільмів та серіалів';
     breadcrumbCurrent.textContent = 'Позицію не знайдено';
@@ -55,7 +117,8 @@ export function renderNotFound(container, breadcrumbCurrent) {
     box.append(heading, text, linkParagraph);
     container.replaceChildren(box);
 }
-export function renderDetails(item, container, template, breadcrumbCurrent) {
+export function renderDetails(data, container, template, cardTemplate, breadcrumbCurrent) {
+    const { item, reviews, related } = data;
     document.title = `${item.title} – Каталог фільмів та серіалів`;
     breadcrumbCurrent.textContent = item.title;
     const fragment = document.importNode(template.content, true);
@@ -85,6 +148,20 @@ export function renderDetails(item, container, template, breadcrumbCurrent) {
     const tbody = requireElement('.data-table__body', HTMLTableSectionElement, fragment);
     const editionRows = item.editions.map(createEditionRow);
     tbody.replaceChildren(...editionRows);
+    const reviewsContainer = requireElement('.reviews-list', HTMLElement, fragment);
+    renderReviews(reviews, reviewsContainer);
+    const relatedList = requireElement('.related-list', HTMLUListElement, fragment);
+    if (related.length === 0) {
+        const emptyLi = document.createElement('li');
+        emptyLi.className = 'catalog-list__empty';
+        const emptyMsg = document.createElement('p');
+        emptyMsg.textContent = 'Схожих позицій поки немає.';
+        emptyLi.append(emptyMsg);
+        relatedList.replaceChildren(emptyLi);
+    }
+    else {
+        relatedList.replaceChildren(...related.map((other) => createCard(other, cardTemplate)));
+    }
     container.replaceChildren(fragment);
 }
 //# sourceMappingURL=details.js.map
