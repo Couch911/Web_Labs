@@ -1,43 +1,51 @@
+import { REQUEST_TIMEOUT_MS, readDataSource } from './config.js';
 import { requireElement } from './dom.js';
 import { NotFoundError } from './errors.js';
 import { loadDetails } from './details-loader.js';
-import { createMockService, readMockOptions } from './mock-service.js';
-import { renderDetails, renderDetailsError, renderDetailsLoading, renderNotFound, } from './details.js';
+import { createService } from './create-service.js';
+import { retry } from './retry.js';
+import { describeError } from './load-state.js';
+import { renderDetailsState } from './details-view.js';
 function readItemId(search) {
     return new URLSearchParams(search).get('id');
 }
-const detailsContainer = requireElement('#movie-details', HTMLElement);
-const detailsTemplate = requireElement('#details-template', HTMLTemplateElement);
-const cardTemplate = requireElement('#card-template', HTMLTemplateElement);
-const breadcrumbCurrent = requireElement('.breadcrumbs__item[aria-current="page"]', HTMLElement);
-const reviewSection = requireElement('#review', HTMLElement);
-const service = createMockService(readMockOptions(window.location.search));
+const view = {
+    container: requireElement('#movie-details', HTMLElement),
+    detailsTemplate: requireElement('#details-template', HTMLTemplateElement),
+    cardTemplate: requireElement('#card-template', HTMLTemplateElement),
+    breadcrumbCurrent: requireElement('.breadcrumbs__item[aria-current="page"]', HTMLElement),
+    reviewSection: requireElement('#review', HTMLElement),
+};
+const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 const itemId = readItemId(window.location.search);
 async function initDetailsPage(id) {
-    renderDetailsLoading(detailsContainer);
-    reviewSection.hidden = true;
+    const retryLoad = () => {
+        void initDetailsPage(id);
+    };
+    renderDetailsState(view, { status: 'loading' }, retryLoad);
     const start = performance.now();
     try {
-        const data = await loadDetails(service, id);
-        renderDetails(data, detailsContainer, detailsTemplate, cardTemplate, breadcrumbCurrent);
-        reviewSection.hidden = false;
+        const data = await retry(() => loadDetails(service, id, AbortSignal.timeout(REQUEST_TIMEOUT_MS)), {
+            attempts: 3,
+            baseDelayMs: 500,
+        });
+        renderDetailsState(view, { status: 'success', data }, retryLoad);
         const elapsed = Math.round(performance.now() - start);
         console.log(`Сторінку деталей завантажено за ${elapsed} мс`);
     }
     catch (error) {
         console.error(error);
-        reviewSection.hidden = true;
         if (error instanceof NotFoundError) {
-            renderNotFound(detailsContainer, breadcrumbCurrent);
+            renderDetailsState(view, { status: 'not-found' }, retryLoad);
         }
         else {
-            renderDetailsError(detailsContainer, breadcrumbCurrent, 'Не вдалося завантажити дані позиції. Спробуйте оновити сторінку.');
+            const info = describeError(error);
+            renderDetailsState(view, { status: 'error', message: info.message, canRetry: info.canRetry }, retryLoad);
         }
     }
 }
 if (itemId === null || itemId.trim() === '') {
-    renderNotFound(detailsContainer, breadcrumbCurrent);
-    reviewSection.hidden = true;
+    renderDetailsState(view, { status: 'not-found' }, () => { });
 }
 else {
     void initDetailsPage(itemId);
