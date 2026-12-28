@@ -1,6 +1,8 @@
+import { PER_PAGE } from './types/catalog-query.js';
 import { catalogItems } from './data.js';
 import { reviewsData } from './reviews-data.js';
-import { filterByCategory, filterByQuery } from './collection.js';
+import { applyFilters, filterByCategory, filterByQuery } from './collection.js';
+import { paginate } from './paginate.js';
 import { delay } from './delay.js';
 import { NotFoundError, ServiceError } from './errors.js';
 import { isMovieItem, isReview, parseList, parseOne } from './parse.js';
@@ -9,6 +11,7 @@ export const DEFAULT_MOCK_OPTIONS = {
     maxDelayMs: 1200,
     failureRate: 0,
     random: Math.random,
+    generateId: () => crypto.randomUUID(),
 };
 function parseValidNumber(raw) {
     if (raw === null || raw.trim() === '') {
@@ -28,6 +31,7 @@ export function readMockOptions(search) {
         maxDelayMs: hasValidDelay ? fixedDelay : DEFAULT_MOCK_OPTIONS.maxDelayMs,
         failureRate: hasValidFailure ? failureRate : DEFAULT_MOCK_OPTIONS.failureRate,
         random: DEFAULT_MOCK_OPTIONS.random,
+        generateId: DEFAULT_MOCK_OPTIONS.generateId,
     };
 }
 function pickDelay(options) {
@@ -42,13 +46,26 @@ async function respond(body, options, signal) {
     return JSON.stringify(body);
 }
 export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
+    const store = [...catalogItems];
+    const nextId = options.generateId ?? (() => crypto.randomUUID());
     return {
         async getItems(signal) {
-            const json = await respond(catalogItems, options, signal);
+            const json = await respond(store, options, signal);
             return parseList(json, isMovieItem);
         },
+        async getPage(query, signal) {
+            const filtered = applyFilters(store, {
+                search: query.query,
+                category: query.category,
+                sort: query.sort,
+                watched: false,
+            });
+            const json = await respond(filtered, options, signal);
+            const parsed = parseList(json, isMovieItem);
+            return paginate(parsed, query.page, PER_PAGE);
+        },
         async getItem(id, signal) {
-            const found = catalogItems.find((entry) => entry.id === id) ?? null;
+            const found = store.find((entry) => entry.id === id) ?? null;
             if (found === null) {
                 await respond(null, options, signal);
                 throw new NotFoundError(id);
@@ -61,12 +78,12 @@ export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
             return item;
         },
         async getItemsByCategory(category, signal) {
-            const matched = filterByCategory(catalogItems, category);
+            const matched = filterByCategory(store, category);
             const json = await respond(matched, options, signal);
             return parseList(json, isMovieItem);
         },
         async searchItems(query, signal) {
-            const matched = filterByQuery(catalogItems, query);
+            const matched = filterByQuery(store, query);
             const json = await respond(matched, options, signal);
             return parseList(json, isMovieItem);
         },
@@ -74,6 +91,44 @@ export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
             const matched = reviewsData.filter((review) => review.itemId === itemId);
             const json = await respond(matched, options, signal);
             return parseList(json, isReview);
+        },
+        async createItem(item, signal) {
+            const created = { id: nextId(), ...item };
+            const json = await respond(created, options, signal);
+            const parsed = parseOne(json, isMovieItem);
+            if (parsed === null) {
+                throw new ServiceError('Некоректний формат даних позиції');
+            }
+            store.push(parsed);
+            return parsed;
+        },
+        async updateItem(id, patch, signal) {
+            const index = store.findIndex((entry) => entry.id === id);
+            if (index === -1) {
+                await respond(null, options, signal);
+                throw new NotFoundError(id);
+            }
+            const current = store[index];
+            if (current === undefined) {
+                throw new NotFoundError(id);
+            }
+            const updated = { ...current, ...patch, id: current.id };
+            const json = await respond(updated, options, signal);
+            const parsed = parseOne(json, isMovieItem);
+            if (parsed === null) {
+                throw new ServiceError('Некоректний формат даних позиції');
+            }
+            store[index] = parsed;
+            return parsed;
+        },
+        async deleteItem(id, signal) {
+            const index = store.findIndex((entry) => entry.id === id);
+            if (index === -1) {
+                await respond(null, options, signal);
+                throw new NotFoundError(id);
+            }
+            await respond({ id }, options, signal);
+            store.splice(index, 1);
         },
     };
 }

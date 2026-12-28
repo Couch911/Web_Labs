@@ -63,4 +63,27 @@ export function parseOne(json, isItem) {
     const data = JSON.parse(json);
     return isItem(data) ? data : null;
 }
+export function isPageResponse(value) {
+    if (!isRecord(value)) {
+        return false;
+    }
+    return typeof value.first === 'number'
+        && (value.prev === null || typeof value.prev === 'number')
+        && typeof value.pages === 'number'
+        && typeof value.items === 'number'
+        && Array.isArray(value.data);
+}
+export function parsePageResponse(json, isItem) {
+    const data = JSON.parse(json);
+    if (!isPageResponse(data)) {
+        return null;
+    }
+    const page = data.prev === null ? data.first : data.prev + 1;
+    return {
+        data: data.data.filter(isItem),
+        page,
+        pages: data.pages,
+        total: data.items,
+    };
+}
 //# sourceMappingURL=parse.js.map
