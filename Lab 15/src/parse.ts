@@ -1,5 +1,6 @@
 import type { Edition, MovieItem } from './types/movie.js';
 import type { Review } from './types/review.js';
+import type { Page } from './types/catalog-query.js';
 import { isCategory } from './guards.js';
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -76,4 +77,40 @@ export function parseOne<T>(
 ): T | null {
   const data: unknown = JSON.parse(json);
   return isItem(data) ? data : null;
+}
+
+interface RawPageResponse {
+  first: number;
+  prev: number | null;
+  pages: number;
+  items: number;
+  data: readonly unknown[];
+}
+
+export function isPageResponse(value: unknown): value is RawPageResponse {
+  if (!isRecord(value)) {
+    return false;
+  }
+  return typeof value.first === 'number'
+    && (value.prev === null || typeof value.prev === 'number')
+    && typeof value.pages === 'number'
+    && typeof value.items === 'number'
+    && Array.isArray(value.data);
+}
+
+export function parsePageResponse<T>(
+  json: string,
+  isItem: (value: unknown) => value is T,
+): Page<T> | null {
+  const data: unknown = JSON.parse(json);
+  if (!isPageResponse(data)) {
+    return null;
+  }
+  const page = data.prev === null ? data.first : data.prev + 1;
+  return {
+    data: data.data.filter(isItem),
+    page,
+    pages: data.pages,
+    total: data.items,
+  };
 }
