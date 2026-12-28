@@ -6,10 +6,13 @@ import { createService } from './create-service.js';
 import { retry } from './retry.js';
 import { describeError } from './load-state.js';
 import { renderDetailsState, type DetailsView } from './details-view.js';
+import { NOTICES, readNotice } from './notice.js';
 
 function readItemId(search: string): string | null {
   return new URLSearchParams(search).get('id');
 }
+
+const noticeEl = requireElement('.catalog-notice', HTMLElement);
 
 const view: DetailsView = {
   container: requireElement('#movie-details', HTMLElement),
@@ -24,6 +27,18 @@ const service = createService(
   window.location.search,
 );
 const itemId = readItemId(window.location.search);
+
+function showInitialNotice(): void {
+  const url = new URL(window.location.href);
+  const notice = readNotice(url.searchParams);
+  if (notice === null) {
+    return;
+  }
+  noticeEl.textContent = NOTICES[notice];
+  noticeEl.hidden = false;
+  url.searchParams.delete('notice');
+  history.replaceState(null, '', url);
+}
 
 async function initDetailsPage(id: string): Promise<void> {
   const retryLoad = (): void => {
@@ -59,6 +74,8 @@ async function initDetailsPage(id: string): Promise<void> {
     }
   }
 }
+
+showInitialNotice();
 
 if (itemId === null || itemId.trim() === '') {
   renderDetailsState(view, { status: 'not-found' }, () => {});

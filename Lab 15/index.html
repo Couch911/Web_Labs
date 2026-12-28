@@ -90,7 +90,8 @@
         </section>
 
         <section id="catalog">
-            <h2>Каталог</h2>
+            <h2 id="catalog-heading" tabindex="-1">Каталог</h2>
+            <p class="catalog-notice" role="status" aria-live="polite" hidden></p>
             <p class="catalog-results" role="status" aria-live="polite"></p>
             <dl class="stats" aria-label="Статистика каталогу"></dl>
             <noscript>
@@ -105,6 +106,7 @@
                 <button class="button button--primary" type="button" data-action="retry-load" hidden>Спробувати ще раз</button>
             </div>
             <ul class="catalog-list"></ul>
+            <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden></nav>
             <template id="card-template">
                 <li class="catalog-list__item">
                     <article class="card">

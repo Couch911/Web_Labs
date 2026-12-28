@@ -4,6 +4,7 @@ import { CATEGORY_LABELS } from './filters.js';
 import { renderCatalog } from './catalog.js';
 import { renderStats } from './stats.js';
 import { updateFavoritesCounter } from './actions.js';
+import { renderPagination } from './pagination-view.js';
 const POSITION_FORMS = {
     one: 'позицію',
     few: 'позиції',
@@ -35,7 +36,7 @@ function createSkeletonCards(count) {
     return Array.from({ length: count }, () => createSkeletonCard());
 }
 function buildEmptyMessage(query, categoryLabel, totalCount) {
-    if (totalCount === 0) {
+    if (totalCount === 0 && query.trim() === '' && categoryLabel === '') {
         return 'У каталозі поки немає жодної позиції.';
     }
     const trimmedQuery = query.trim();
@@ -50,20 +51,21 @@ function buildEmptyMessage(query, categoryLabel, totalCount) {
     }
     return 'Позицій за вибраними фільтрами не знайдено.';
 }
-function updateResultsMessage(statusEl, count) {
-    const word = pluralize(count, POSITION_FORMS);
-    statusEl.textContent = `Показано ${count} ${word}`;
+function updateResultsMessage(statusEl, shownCount, totalCount) {
+    const word = pluralize(totalCount, POSITION_FORMS);
+    statusEl.textContent = `Показано ${shownCount} з ${totalCount} ${word}`;
 }
 function assertNever(value) {
     throw new Error(`Unexpected state: ${String(value)}`);
 }
-export function renderCatalogState(view, state, filterState, totalCount) {
+export function renderCatalogState(view, state, catalogQuery) {
     switch (state.status) {
         case 'loading':
             view.status.textContent = 'Завантаження…';
             view.list.setAttribute('aria-busy', 'true');
             view.emptyBox.hidden = true;
             view.errorBox.hidden = true;
+            view.pagination.hidden = true;
             view.stats.replaceChildren();
             view.list.replaceChildren(...createSkeletonCards(6));
             break;
@@ -71,22 +73,24 @@ export function renderCatalogState(view, state, filterState, totalCount) {
             view.list.removeAttribute('aria-busy');
             view.emptyBox.hidden = true;
             view.errorBox.hidden = true;
-            renderCatalog(state.data, view.list, view.cardTemplate, {
-                query: filterState.search,
-                category: filterState.category,
-                categoryLabel: CATEGORY_LABELS[filterState.category],
-                totalCount,
+            renderCatalog(state.data.data, view.list, view.cardTemplate, {
+                query: catalogQuery.query,
+                category: catalogQuery.category,
+                categoryLabel: CATEGORY_LABELS[catalogQuery.category],
+                totalCount: state.data.total,
             });
-            renderStats(calculateStats(state.data), view.stats);
-            updateResultsMessage(view.status, state.data.length);
+            renderStats(calculateStats(state.data.data), view.stats);
+            updateResultsMessage(view.status, state.data.data.length, state.data.total);
             updateFavoritesCounter(view.list, view.favoritesCounter);
+            renderPagination(view.pagination, { ...catalogQuery, page: state.data.page }, state.data.pages);
             break;
         case 'empty':
             view.list.removeAttribute('aria-busy');
             view.list.replaceChildren();
             view.errorBox.hidden = true;
+            view.pagination.hidden = true;
             view.stats.replaceChildren();
-            view.emptyMessage.textContent = buildEmptyMessage(filterState.search, CATEGORY_LABELS[filterState.category], totalCount);
+            view.emptyMessage.textContent = buildEmptyMessage(catalogQuery.query, catalogQuery.category === 'all' ? '' : CATEGORY_LABELS[catalogQuery.category], 0);
             view.emptyBox.hidden = false;
             view.status.textContent = 'Показано 0 позицій';
             break;
@@ -94,6 +98,7 @@ export function renderCatalogState(view, state, filterState, totalCount) {
             view.list.removeAttribute('aria-busy');
             view.list.replaceChildren();
             view.emptyBox.hidden = true;
+            view.pagination.hidden = true;
             view.stats.replaceChildren();
             view.status.textContent = '';
             view.errorMessage.textContent = state.message;
