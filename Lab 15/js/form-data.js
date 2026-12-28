@@ -4,9 +4,7 @@ import { parseOptionalNumber, readText } from './form-values.js';
 export function normalizeWhitespace(value) {
     return value.trim().replace(/\s+/g, ' ');
 }
-export function formDataToItem(formData, options = {}) {
-    const { id = crypto.randomUUID(), existingItem = null } = options;
-    const rawId = readText(formData, 'id').trim();
+export function formDataToNewItem(formData, existingItem = null) {
     const title = normalizeWhitespace(readText(formData, 'title'));
     const code = normalizeWhitespace(readText(formData, 'code'));
     const category = readText(formData, 'category');
@@ -36,7 +34,6 @@ export function formDataToItem(formData, options = {}) {
     return {
         ok: true,
         item: {
-            id: rawId !== '' ? rawId : id,
             title,
             code,
             category,
@@ -54,6 +51,21 @@ export function formDataToItem(formData, options = {}) {
             watched,
             available: existingItem?.available ?? true,
             editions: existingItem?.editions ?? [],
+        },
+    };
+}
+export function formDataToItem(formData, options = {}) {
+    const { id = crypto.randomUUID(), existingItem = null } = options;
+    const result = formDataToNewItem(formData, existingItem);
+    if (!result.ok) {
+        return result;
+    }
+    const rawId = readText(formData, 'id').trim();
+    return {
+        ok: true,
+        item: {
+            id: rawId !== '' ? rawId : id,
+            ...result.item,
         },
     };
 }

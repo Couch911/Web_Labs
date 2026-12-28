@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Навчальна імітація адміністративного інтерфейсу каталогу фільмів та серіалів: перелік елементів каталогу та форма додавання нового елемента.">
+    <meta name="description" content="Адміністративний інтерфейс каталогу фільмів та серіалів: перелік позицій та форма додавання.">
     <title>Адміністрування – Каталог фільмів та серіалів</title>
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/main.css">
@@ -111,6 +111,10 @@
             <p>Заповніть поля нижче, щоб сформувати нову позицію каталогу.</p>
 
             <div class="form__summary" tabindex="-1" hidden></div>
+            <p class="form__status catalog-notice" role="status" aria-live="polite" hidden></p>
+            <div class="form__request-error catalog-error" role="alert" hidden>
+                <p class="catalog-error__message"></p>
+            </div>
 
             <form id="item-form" class="form" action="admin.html" method="get">
                 <fieldset class="form__fieldset">

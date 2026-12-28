@@ -7,6 +7,10 @@ export type ParseResult =
   | { ok: true; item: MovieItem }
   | { ok: false; field: keyof NewMovieItem; message: string };
 
+export type NewItemParseResult =
+  | { ok: true; item: NewMovieItem }
+  | { ok: false; field: keyof NewMovieItem; message: string };
+
 export interface FormDataToItemOptions {
   id?: string;
   existingItem?: MovieItem | null;
@@ -16,13 +20,10 @@ export function normalizeWhitespace(value: string): string {
   return value.trim().replace(/\s+/g, ' ');
 }
 
-export function formDataToItem(
+export function formDataToNewItem(
   formData: FormData,
-  options: FormDataToItemOptions = {},
-): ParseResult {
-  const { id = crypto.randomUUID(), existingItem = null } = options;
-
-  const rawId = readText(formData, 'id').trim();
+  existingItem: MovieItem | null = null,
+): NewItemParseResult {
   const title = normalizeWhitespace(readText(formData, 'title'));
   const code = normalizeWhitespace(readText(formData, 'code'));
   const category = readText(formData, 'category');
@@ -57,7 +58,6 @@ export function formDataToItem(
   return {
     ok: true,
     item: {
-      id: rawId !== '' ? rawId : id,
       title,
       code,
       category,
@@ -75,6 +75,26 @@ export function formDataToItem(
       watched,
       available: existingItem?.available ?? true,
       editions: existingItem?.editions ?? [],
+    },
+  };
+}
+
+export function formDataToItem(
+  formData: FormData,
+  options: FormDataToItemOptions = {},
+): ParseResult {
+  const { id = crypto.randomUUID(), existingItem = null } = options;
+  const result = formDataToNewItem(formData, existingItem);
+  if (!result.ok) {
+    return result;
+  }
+
+  const rawId = readText(formData, 'id').trim();
+  return {
+    ok: true,
+    item: {
+      id: rawId !== '' ? rawId : id,
+      ...result.item,
     },
   };
 }

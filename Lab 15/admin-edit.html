@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Навчальна імітація адміністративного інтерфейсу: форма редагування елемента каталогу фільмів та серіалів.">
+    <meta name="description" content="Адміністративний інтерфейс: форма редагування та видалення позиції каталогу фільмів та серіалів.">
     <title>Редагування: Інтерстеллар – Каталог фільмів та серіалів</title>
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/main.css">
@@ -54,6 +54,10 @@
             </div>
 
             <div class="form__summary" tabindex="-1" hidden></div>
+            <p class="form__status catalog-notice" role="status" aria-live="polite" hidden></p>
+            <div class="form__request-error catalog-error" role="alert" hidden>
+                <p class="catalog-error__message"></p>
+            </div>
 
             <form id="edit-form" class="form" action="admin-edit.html" method="get">
                 <input type="hidden" name="id" value="">
@@ -130,9 +134,21 @@
                 <p class="form__actions">
                     <button class="button button--primary" type="submit">Зберегти зміни</button>
                     <button class="button button--secondary" type="reset">Скасувати зміни</button>
+                    <button class="button button--danger" type="button" data-action="open-delete">Видалити</button>
                     <a href="admin.html">Повернутися до адміністрування</a>
                 </p>
             </form>
+
+            <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-title">
+                <form method="dialog" class="confirm-dialog__form">
+                    <h2 id="delete-title">Видалити позицію?</h2>
+                    <p>Цю дію не можна скасувати.</p>
+                    <div class="form__actions">
+                        <button class="button button--secondary" value="cancel">Скасувати</button>
+                        <button class="button button--danger" value="confirm">Видалити</button>
+                    </div>
+                </form>
+            </dialog>
 
             <section class="form-preview" aria-label="Попередній перегляд" hidden>
                 <h3>Попередній перегляд позиції</h3>
