@@ -2,6 +2,7 @@ import type { MovieItem } from './types/movie.js';
 import { requireElement } from './dom.js';
 import { buildDetailsUrl } from './format.js';
 import { createHighlightedText } from './highlight.js';
+import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset } from './images.js';
 
 export function createCard(
   item: MovieItem,
@@ -26,7 +27,12 @@ export function createCard(
   imageLink.href = detailsUrl;
 
   const image = requireElement('.card__image', HTMLImageElement, card);
-  image.src = item.poster;
+  image.width = 640;
+  image.height = 480;
+  image.loading = 'lazy';
+  image.sizes = CARD_SIZES;
+  image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
+  image.src = buildImagePath(item.id, 640);
   image.alt = item.posterAlt;
 
   requireElement('.card__genre', HTMLParagraphElement, card).textContent = item.categoryLabel;

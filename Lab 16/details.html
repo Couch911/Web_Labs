@@ -64,7 +64,11 @@
 
             <div class="movie-details__overview">
                 <figure class="movie-details__figure">
-                    <img class="movie-details__img" src="interstellar.jpg" alt="" width="300" height="450" fetchpriority="high">
+                    <picture class="movie-details__picture">
+                        <source class="movie-details__source-wide" media="(width >= 40rem)" type="image/webp" srcset="interstellar.webp" sizes="(width >= 64rem) 36rem, 50vw" width="960" height="540">
+                        <source class="movie-details__source-square" type="image/webp" srcset="interstellar.webp" sizes="(width >= 40rem) 50vw, 100vw" width="480" height="480">
+                        <img class="movie-details__img" src="interstellar.jpg" alt="" width="480" height="480" fetchpriority="high">
+                    </picture>
                     <figcaption class="movie-details__caption"></figcaption>
                 </figure>
 

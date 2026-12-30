@@ -4,6 +4,12 @@ import type { DetailsData } from './details-loader.js';
 import { createCard } from './card.js';
 import { requireElement } from './dom.js';
 import { formatDate, formatPrice } from './format.js';
+import {
+  SQUARE_IMAGE_WIDTHS,
+  WIDE_IMAGE_WIDTHS,
+  buildVariantPath,
+  buildVariantSrcset,
+} from './images.js';
 
 export function findItemById(
   items: readonly MovieItem[],
@@ -186,8 +192,16 @@ export function renderDetails(
   requireElement('.movie-details__title', HTMLHeadingElement, fragment)
     .textContent = `${item.title} (${item.year})`;
 
+  const wideSource = requireElement('.movie-details__source-wide', HTMLSourceElement, fragment);
+  wideSource.srcset = buildVariantSrcset(item.id, 'wide', WIDE_IMAGE_WIDTHS);
+
+  const squareSource = requireElement('.movie-details__source-square', HTMLSourceElement, fragment);
+  squareSource.srcset = buildVariantSrcset(item.id, 'square', SQUARE_IMAGE_WIDTHS);
+
   const image = requireElement('.movie-details__img', HTMLImageElement, fragment);
-  image.src = item.poster;
+  image.width = 480;
+  image.height = 480;
+  image.src = buildVariantPath(item.id, 'square', 480);
   image.alt = item.posterAlt;
 
   requireElement('.movie-details__caption', HTMLElement, fragment)
