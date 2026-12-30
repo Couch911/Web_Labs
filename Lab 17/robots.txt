@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-edit.html
+
+Sitemap: https://kostiantyn-bondarenko.github.io/movie-catalog/sitemap.xml

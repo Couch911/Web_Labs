@@ -10,6 +10,35 @@ import { NOTICES, readNotice } from './notice.js';
 function readItemId(search) {
     return new URLSearchParams(search).get('id');
 }
+function setMetaContent(selector, content) {
+    const el = document.querySelector(selector);
+    if (el instanceof HTMLMetaElement) {
+        el.content = content;
+    }
+}
+function updateDetailsMetadata(item) {
+    const pageTitle = `${item.title} – Каталог фільмів та серіалів`;
+    document.title = pageTitle;
+    setMetaContent('meta[name="description"]', item.summary);
+    setMetaContent('meta[property="og:title"]', pageTitle);
+    setMetaContent('meta[property="og:description"]', item.summary);
+    const jsonLdScript = document.querySelector('#movie-jsonld');
+    if (jsonLdScript instanceof HTMLScriptElement) {
+        jsonLdScript.textContent = JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Movie',
+            name: item.title,
+            description: item.summary,
+            dateCreated: String(item.year),
+            genre: item.categoryLabel,
+            director: {
+                '@type': 'Person',
+                name: item.director,
+            },
+            inLanguage: 'uk',
+        });
+    }
+}
 const noticeEl = requireElement('.catalog-notice', HTMLElement);
 const view = {
     container: requireElement('#movie-details', HTMLElement),
@@ -43,6 +72,7 @@ async function initDetailsPage(id) {
             baseDelayMs: 500,
         });
         renderDetailsState(view, { status: 'success', data }, retryLoad);
+        updateDetailsMetadata(data.item);
         const elapsed = Math.round(performance.now() - start);
         console.log(`Сторінку деталей завантажено за ${elapsed} мс`);
     }
