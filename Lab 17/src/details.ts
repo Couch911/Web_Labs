@@ -113,11 +113,34 @@ function renderReviews(
 }
 
 export function renderDetailsLoading(container: HTMLElement): void {
+  const titleSkeleton = document.createElement('div');
+  titleSkeleton.className = 'movie-details__title skeleton-box skeleton-box--title';
+  titleSkeleton.setAttribute('aria-hidden', 'true');
+
+  const overview = document.createElement('div');
+  overview.className = 'movie-details__overview';
+  overview.setAttribute('aria-hidden', 'true');
+
+  const imageSkeleton = document.createElement('div');
+  imageSkeleton.className = 'skeleton-box skeleton-box--image';
+
+  const specsSkeleton = document.createElement('div');
+  const line1 = document.createElement('div');
+  line1.className = 'skeleton-box skeleton-box--text';
+  const line2 = document.createElement('div');
+  line2.className = 'skeleton-box skeleton-box--text';
+  const line3 = document.createElement('div');
+  line3.className = 'skeleton-box skeleton-box--short';
+  specsSkeleton.append(line1, line2, line3);
+
+  overview.append(imageSkeleton, specsSkeleton);
+
   const loading = document.createElement('p');
   loading.className = 'catalog-list__empty';
   loading.setAttribute('role', 'status');
   loading.textContent = 'Завантаження…';
-  container.replaceChildren(loading);
+
+  container.replaceChildren(titleSkeleton, overview, loading);
 }
 
 export function renderDetailsError(

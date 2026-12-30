@@ -587,6 +587,8 @@
   /* Сторінка деталей і таблиці */
   .movie-details {
     display: grid;
+    min-block-size: 85dvh;
+    align-content: start;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "title"

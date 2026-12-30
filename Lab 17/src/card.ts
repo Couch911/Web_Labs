@@ -8,6 +8,7 @@ export function createCard(
   item: MovieItem,
   template: HTMLTemplateElement,
   query = '',
+  eager = false,
 ): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
   const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
@@ -29,7 +30,10 @@ export function createCard(
   const image = requireElement('.card__image', HTMLImageElement, card);
   image.width = 640;
   image.height = 480;
-  image.loading = 'lazy';
+  image.loading = eager ? 'eager' : 'lazy';
+  if (eager) {
+    image.fetchPriority = 'high';
+  }
   image.sizes = CARD_SIZES;
   image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
   image.src = buildImagePath(item.id, 640);
