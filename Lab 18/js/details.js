@@ -2,6 +2,7 @@ import { createCard } from './card.js';
 import { requireElement } from './dom.js';
 import { formatDate, formatPrice } from './format.js';
 import { SQUARE_IMAGE_WIDTHS, WIDE_IMAGE_WIDTHS, buildVariantPath, buildVariantSrcset, } from './images.js';
+import { setTransitionName } from './motion.js';
 export function findItemById(items, id) {
     if (!id) {
         return null;
@@ -151,6 +152,7 @@ export function renderDetails(data, container, template, cardTemplate, breadcrum
     image.height = 480;
     image.src = buildVariantPath(item.id, 'square', 480);
     image.alt = item.posterAlt;
+    setTransitionName(image, item.id);
     requireElement('.movie-details__caption', HTMLElement, fragment)
         .textContent = `Постер «${item.title}»`;
     const timeEl = document.createElement('time');

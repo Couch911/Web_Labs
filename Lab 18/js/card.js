@@ -2,6 +2,7 @@ import { requireElement } from './dom.js';
 import { buildDetailsUrl } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset } from './images.js';
+import { setTransitionName } from './motion.js';
 export function createCard(item, template, query = '', eager = false, index = 0) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
@@ -27,6 +28,7 @@ export function createCard(item, template, query = '', eager = false, index = 0)
     image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
     image.src = buildImagePath(item.id, 640);
     image.alt = item.posterAlt;
+    setTransitionName(image, item.id);
     requireElement('.card__genre', HTMLParagraphElement, card).textContent = item.categoryLabel;
     const statusEl = requireElement('.card__status', HTMLParagraphElement, card);
     if (!item.available) {

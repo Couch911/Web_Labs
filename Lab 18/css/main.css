@@ -1,6 +1,10 @@
 /* Порядок каскадних шарів */
 @layer reset, base, components, utilities;
 
+@view-transition {
+  navigation: auto;
+}
+
 /* Точки перелому за вмістом:
    40rem (640 px) - навігація й пошук у шапці вміщуються в рядок без стискання заголовка
    64rem (1024 px) - достатньо ширини для бічної панелі фільтрів у каталозі та колонки схожих позицій на сторінці деталей */
@@ -75,6 +79,12 @@
       --duration-normal: 0ms;
       --duration-slow: 0ms;
       --stagger-step: 0ms;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
     }
   }
 
@@ -1392,6 +1402,7 @@
   }
 
   .catalog-list__item:not(:has(.card--skeleton)) {
+    view-transition-name: match-element;
     animation: card-in var(--duration-normal) var(--ease-out) both;
     animation-delay: calc(var(--index, 0) * var(--stagger-step));
   }

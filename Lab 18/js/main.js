@@ -13,6 +13,7 @@ import { readCatalogQuery, writeCatalogQuery } from './catalog-query.js';
 import { fillFilterForm, readQueryFromForm } from './filter-form.js';
 import { readLinkTarget } from './pagination-view.js';
 import { NOTICES, readNotice } from './notice.js';
+import { updateWithTransition } from './motion.js';
 const filtersForm = requireElement('.filters-form', HTMLFormElement);
 const view = {
     heading: requireElement('#catalog-heading', HTMLElement),
@@ -71,10 +72,10 @@ async function loadCatalog(query, options = {}) {
             history.replaceState(null, '', buildUrlForQuery(currentQuery));
         }
         if (pageData.data.length === 0) {
-            renderCatalogState(view, { status: 'empty' }, currentQuery);
+            await updateWithTransition(() => renderCatalogState(view, { status: 'empty' }, currentQuery));
         }
         else {
-            renderCatalogState(view, { status: 'success', data: pageData }, currentQuery);
+            await updateWithTransition(() => renderCatalogState(view, { status: 'success', data: pageData }, currentQuery));
         }
         if (focusHeading) {
             view.heading.focus();

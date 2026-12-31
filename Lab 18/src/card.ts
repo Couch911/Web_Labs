@@ -3,6 +3,7 @@ import { requireElement } from './dom.js';
 import { buildDetailsUrl } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset } from './images.js';
+import { setTransitionName } from './motion.js';
 
 export function createCard(
   item: MovieItem,
@@ -40,6 +41,7 @@ export function createCard(
   image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
   image.src = buildImagePath(item.id, 640);
   image.alt = item.posterAlt;
+  setTransitionName(image, item.id);
 
   requireElement('.card__genre', HTMLParagraphElement, card).textContent = item.categoryLabel;
 

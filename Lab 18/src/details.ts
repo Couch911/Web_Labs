@@ -10,6 +10,7 @@ import {
   buildVariantPath,
   buildVariantSrcset,
 } from './images.js';
+import { setTransitionName } from './motion.js';
 
 export function findItemById(
   items: readonly MovieItem[],
@@ -226,6 +227,7 @@ export function renderDetails(
   image.height = 480;
   image.src = buildVariantPath(item.id, 'square', 480);
   image.alt = item.posterAlt;
+  setTransitionName(image, item.id);
 
   requireElement('.movie-details__caption', HTMLElement, fragment)
     .textContent = `Постер «${item.title}»`;
