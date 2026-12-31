@@ -119,6 +119,11 @@
   a {
     color: var(--color-accent);
     text-underline-offset: 0.2em;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  a:active {
+    opacity: 0.8;
   }
 
   @media (hover: hover) {
@@ -316,6 +321,9 @@
   .page-nav__link {
     text-decoration: none;
     padding-block: var(--space-xs);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
   }
 
   @media (hover: hover) {
@@ -480,6 +488,27 @@
     border-radius: var(--radius-card);
     padding: var(--space-l);
     box-shadow: var(--shadow-card);
+    transition:
+      box-shadow var(--duration-normal) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      translate: 0 -2px;
+      border-color: var(--color-accent);
+    }
+  }
+
+  .card:has(:focus-visible) {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 2px var(--color-focus), var(--shadow-card);
+  }
+
+  .catalog-list[aria-busy="true"] {
+    opacity: 0.7;
+    transition: opacity var(--duration-fast) var(--ease-out);
   }
 
   .card:has(input[type="checkbox"]:checked)::before {
@@ -902,6 +931,10 @@
     color: var(--color-text);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-s);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
   }
 
   .form__field:focus-visible {
@@ -981,6 +1014,22 @@
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .button:active:not(:disabled, [aria-disabled="true"]) {
+    scale: 0.97;
+  }
+
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   .table-actions {
@@ -1083,6 +1132,15 @@
     border-radius: 999px;
     cursor: pointer;
     font-weight: 500;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out);
+  }
+
+  .chip:active {
+    scale: 0.97;
   }
 
   @media (hover: hover) {
@@ -1105,6 +1163,12 @@
     color: var(--color-on-accent);
     border-color: var(--color-accent);
     font-weight: 600;
+  }
+
+  .chip:has(.chip__input:checked)::before {
+    content: "✓ ";
+    font-weight: 700;
+    margin-inline-end: var(--space-xs);
   }
 
   .chip:has(.chip__input:focus-visible) {
@@ -1152,6 +1216,16 @@
     background-color: var(--color-accent);
     color: var(--color-on-accent);
     border-color: var(--color-accent);
+  }
+
+  .button[aria-pressed="true"]::before {
+    content: "✓ ";
+    font-weight: 700;
+  }
+
+  .button[aria-expanded="true"]::after {
+    content: " ▲";
+    font-size: 0.75em;
   }
 
   .catalog-results {
@@ -1357,6 +1431,15 @@
   .pagination__link {
     background-color: var(--color-surface);
     color: var(--color-accent);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out);
+  }
+
+  .pagination__link:active {
+    scale: 0.96;
   }
 
   @media (hover: hover) {
