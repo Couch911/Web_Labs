@@ -2,9 +2,10 @@ import { requireElement } from './dom.js';
 import { buildDetailsUrl } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset } from './images.js';
-export function createCard(item, template, query = '', eager = false) {
+export function createCard(item, template, query = '', eager = false, index = 0) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
+    listItem.style.setProperty('--index', String(Math.min(index, 8)));
     const card = requireElement('.card', HTMLElement, listItem);
     const detailsUrl = buildDetailsUrl(item.id);
     const descriptionId = `description-${item.id}`;

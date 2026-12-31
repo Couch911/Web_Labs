@@ -9,9 +9,11 @@ export function createCard(
   template: HTMLTemplateElement,
   query = '',
   eager = false,
+  index = 0,
 ): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
   const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
+  listItem.style.setProperty('--index', String(Math.min(index, 8)));
   const card = requireElement('.card', HTMLElement, listItem);
 
   const detailsUrl = buildDetailsUrl(item.id);

@@ -275,7 +275,7 @@ export function renderDetails(
     emptyLi.append(emptyMsg);
     relatedList.replaceChildren(emptyLi);
   } else {
-    relatedList.replaceChildren(...related.map((other) => createCard(other, cardTemplate)));
+    relatedList.replaceChildren(...related.map((other, index) => createCard(other, cardTemplate, '', false, index)));
   }
 
   container.replaceChildren(fragment);
