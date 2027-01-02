@@ -3,7 +3,7 @@ import { calculateStats } from './collection.js';
 import { CATEGORY_LABELS } from './filters.js';
 import { renderCatalog } from './catalog.js';
 import { renderStats } from './stats.js';
-import { updateFavoritesCounter } from './actions.js';
+import { renderFavoritesCount } from './actions.js';
 import { renderPagination } from './pagination-view.js';
 const POSITION_FORMS = {
     one: 'позицію',
@@ -58,7 +58,7 @@ function updateResultsMessage(statusEl, shownCount, totalCount) {
 function assertNever(value) {
     throw new Error(`Unexpected state: ${String(value)}`);
 }
-export function renderCatalogState(view, state, catalogQuery) {
+export function renderCatalogState(view, state, catalogQuery, favorites = new Set()) {
     switch (state.status) {
         case 'loading':
             view.status.textContent = 'Завантаження…';
@@ -78,10 +78,11 @@ export function renderCatalogState(view, state, catalogQuery) {
                 category: catalogQuery.category,
                 categoryLabel: CATEGORY_LABELS[catalogQuery.category],
                 totalCount: state.data.total,
+                favorites,
             });
             renderStats(calculateStats(state.data.data), view.stats);
             updateResultsMessage(view.status, state.data.data.length, state.data.total);
-            updateFavoritesCounter(view.list, view.favoritesCounter);
+            renderFavoritesCount(favorites.size, view.favoritesCounter);
             renderPagination(view.pagination, { ...catalogQuery, page: state.data.page }, state.data.pages);
             break;
         case 'empty':

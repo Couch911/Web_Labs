@@ -14,11 +14,12 @@ const POSITION_FORMS: PluralForms = {
   other: 'позиції',
 };
 
-function toggleFavorite(button: HTMLButtonElement): void {
-  const isPressed = button.getAttribute('aria-pressed') === 'true';
-  const nextState = !isPressed;
-  button.setAttribute('aria-pressed', String(nextState));
-  button.textContent = nextState ? 'У вибраному' : 'У вибране';
+function setFavoriteButtonState(
+  button: HTMLButtonElement,
+  isFavorite: boolean,
+): void {
+  button.setAttribute('aria-pressed', String(isFavorite));
+  button.textContent = isFavorite ? 'У вибраному' : 'У вибране';
 }
 
 function toggleDescription(button: HTMLButtonElement, card: Element): void {
@@ -39,6 +40,14 @@ function toggleDescription(button: HTMLButtonElement, card: Element): void {
   description.hidden = !nextState;
 }
 
+export function renderFavoritesCount(
+  count: number,
+  counterElement: HTMLElement,
+): void {
+  const word = pluralize(count, POSITION_FORMS);
+  counterElement.textContent = `У вибраному: ${count} ${word}`;
+}
+
 export function updateFavoritesCounter(
   catalogList: HTMLElement,
   counterElement: HTMLElement,
@@ -46,28 +55,22 @@ export function updateFavoritesCounter(
   const count = catalogList.querySelectorAll(
     '[data-action="favorite"][aria-pressed="true"]',
   ).length;
-  const word = pluralize(count, POSITION_FORMS);
-  counterElement.textContent = `У вибраному: ${count} ${word}`;
+  renderFavoritesCount(count, counterElement);
 }
 
-function runAction(
-  action: CardAction,
-  button: HTMLButtonElement,
-  card: Element,
-  list: HTMLElement,
-  counterElement: HTMLElement,
+export function syncCardFavoriteButtons(
+  catalogList: HTMLElement,
+  favorites: ReadonlySet<string>,
 ): void {
-  switch (action) {
-    case 'favorite':
-      toggleFavorite(button);
-      updateFavoritesCounter(list, counterElement);
-      break;
-    case 'toggle-description':
-      toggleDescription(button, card);
-      break;
-    default: {
-      const unreachable: never = action;
-      throw new Error(`Невідома дія ${String(unreachable)}`);
+  const cards = catalogList.querySelectorAll('.card');
+  for (const card of cards) {
+    if (!(card instanceof HTMLElement)) {
+      continue;
+    }
+    const id = card.dataset.id;
+    const button = card.querySelector('[data-action="favorite"]');
+    if (id !== undefined && button instanceof HTMLButtonElement) {
+      setFavoriteButtonState(button, favorites.has(id));
     }
   }
 }
@@ -76,6 +79,7 @@ export function handleCatalogClick(
   event: MouseEvent,
   list: HTMLElement,
   counterElement: HTMLElement,
+  onToggleFavorite?: (id: string) => boolean,
 ): void {
   if (!(event.target instanceof Element)) {
     return;
@@ -90,9 +94,29 @@ export function handleCatalogClick(
 
   const card = button.closest('.card');
   const action = button.dataset.action;
-  if (card === null || !isCardAction(action)) {
+  if (!(card instanceof HTMLElement) || !isCardAction(action)) {
     return;
   }
 
-  runAction(action, button, card, list, counterElement);
+  switch (action) {
+    case 'favorite': {
+      const id = card.dataset.id;
+      if (id !== undefined && onToggleFavorite !== undefined) {
+        const nextState = onToggleFavorite(id);
+        setFavoriteButtonState(button, nextState);
+      } else {
+        const nextState = button.getAttribute('aria-pressed') !== 'true';
+        setFavoriteButtonState(button, nextState);
+        updateFavoritesCounter(list, counterElement);
+      }
+      break;
+    }
+    case 'toggle-description':
+      toggleDescription(button, card);
+      break;
+    default: {
+      const unreachable: never = action;
+      throw new Error(`Невідома дія ${String(unreachable)}`);
+    }
+  }
 }

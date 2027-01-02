@@ -3,7 +3,7 @@ import { buildDetailsUrl } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset } from './images.js';
 import { setTransitionName } from './motion.js';
-export function createCard(item, template, query = '', eager = false, index = 0) {
+export function createCard(item, template, query = '', eager = false, index = 0, isFavorite = false) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
     listItem.style.setProperty('--index', String(Math.min(index, 8)));
@@ -52,7 +52,8 @@ export function createCard(item, template, query = '', eager = false, index = 0)
     detailsLink.href = detailsUrl;
     detailsLink.setAttribute('aria-label', `Детальніше про ${item.title}`);
     const favBtn = requireElement('[data-action="favorite"]', HTMLButtonElement, card);
-    favBtn.setAttribute('aria-pressed', 'false');
+    favBtn.setAttribute('aria-pressed', String(isFavorite));
+    favBtn.textContent = isFavorite ? 'У вибраному' : 'У вибране';
     const descBtn = requireElement('[data-action="toggle-description"]', HTMLButtonElement, card);
     descBtn.setAttribute('aria-expanded', 'false');
     descBtn.setAttribute('aria-controls', descriptionId);

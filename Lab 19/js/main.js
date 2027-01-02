@@ -2,7 +2,9 @@ import { DEFAULT_QUERY } from './types/catalog-query.js';
 import { REQUEST_TIMEOUT_MS, readDataSource } from './config.js';
 import { requireElement } from './dom.js';
 import { debounce } from './debounce.js';
-import { handleCatalogClick } from './actions.js';
+import { handleCatalogClick, renderFavoritesCount, syncCardFavoriteButtons, } from './actions.js';
+import { FAVORITES_KEY, loadFavorites, saveFavorites, toggleFavoriteId, } from './storage.js';
+import { initThemeSwitcher } from './theme.js';
 import { isAbortError } from './errors.js';
 import { createLatestRequest, withTimeout } from './latest-request.js';
 import { createService } from './create-service.js';
@@ -33,6 +35,11 @@ const view = {
 const service = createService(readDataSource(new URL(window.location.href)), window.location.search);
 const nextSignal = createLatestRequest();
 let currentQuery = readCatalogQuery(new URLSearchParams(window.location.search));
+let favorites = loadFavorites(window.localStorage);
+function showStorageWarning() {
+    view.notice.textContent = 'Не вдалося зберегти налаштування у сховищі браузера.';
+    view.notice.hidden = false;
+}
 function buildUrlForQuery(query) {
     const url = new URL(window.location.href);
     const qs = writeCatalogQuery(query);
@@ -72,10 +79,10 @@ async function loadCatalog(query, options = {}) {
             history.replaceState(null, '', buildUrlForQuery(currentQuery));
         }
         if (pageData.data.length === 0) {
-            await updateWithTransition(() => renderCatalogState(view, { status: 'empty' }, currentQuery));
+            await updateWithTransition(() => renderCatalogState(view, { status: 'empty' }, currentQuery, favorites));
         }
         else {
-            await updateWithTransition(() => renderCatalogState(view, { status: 'success', data: pageData }, currentQuery));
+            await updateWithTransition(() => renderCatalogState(view, { status: 'success', data: pageData }, currentQuery, favorites));
         }
         if (focusHeading) {
             view.heading.focus();
@@ -140,13 +147,30 @@ view.retryButton.addEventListener('click', () => {
     void loadCatalog(currentQuery, { historyMode: 'none' });
 });
 view.list.addEventListener('click', (event) => {
-    handleCatalogClick(event, view.list, view.favoritesCounter);
+    handleCatalogClick(event, view.list, view.favoritesCounter, (id) => {
+        favorites = toggleFavoriteId(favorites, id);
+        renderFavoritesCount(favorites.size, view.favoritesCounter);
+        if (!saveFavorites(window.localStorage, favorites)) {
+            showStorageWarning();
+        }
+        return favorites.has(id);
+    });
+});
+window.addEventListener('storage', (event) => {
+    if (event.key !== FAVORITES_KEY) {
+        return;
+    }
+    favorites = loadFavorites(window.localStorage);
+    syncCardFavoriteButtons(view.list, favorites);
+    renderFavoritesCount(favorites.size, view.favoritesCounter);
 });
 window.addEventListener('popstate', () => {
     const restored = readCatalogQuery(new URLSearchParams(window.location.search));
     fillFilterForm(filtersForm, restored);
     void loadCatalog(restored, { historyMode: 'none' });
 });
+initThemeSwitcher(window.localStorage, document.documentElement, showStorageWarning);
+renderFavoritesCount(favorites.size, view.favoritesCounter);
 showInitialNotice();
 fillFilterForm(filtersForm, currentQuery);
 void loadCatalog(currentQuery, { historyMode: 'none' });

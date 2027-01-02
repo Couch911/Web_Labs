@@ -6,7 +6,7 @@ import { calculateStats } from './collection.js';
 import { CATEGORY_LABELS } from './filters.js';
 import { renderCatalog } from './catalog.js';
 import { renderStats } from './stats.js';
-import { updateFavoritesCounter } from './actions.js';
+import { renderFavoritesCount } from './actions.js';
 import { renderPagination } from './pagination-view.js';
 
 export interface CatalogView {
@@ -108,6 +108,7 @@ export function renderCatalogState(
   view: CatalogView,
   state: LoadState<Page<MovieItem>>,
   catalogQuery: CatalogQuery,
+  favorites: ReadonlySet<string> = new Set(),
 ): void {
   switch (state.status) {
     case 'loading':
@@ -129,10 +130,11 @@ export function renderCatalogState(
         category: catalogQuery.category,
         categoryLabel: CATEGORY_LABELS[catalogQuery.category],
         totalCount: state.data.total,
+        favorites,
       });
       renderStats(calculateStats(state.data.data), view.stats);
       updateResultsMessage(view.status, state.data.data.length, state.data.total);
-      updateFavoritesCounter(view.list, view.favoritesCounter);
+      renderFavoritesCount(favorites.size, view.favoritesCounter);
       renderPagination(
         view.pagination,
         { ...catalogQuery, page: state.data.page },

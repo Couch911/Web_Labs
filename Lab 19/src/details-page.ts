@@ -7,6 +7,7 @@ import { retry } from './retry.js';
 import { describeError } from './load-state.js';
 import { renderDetailsState, type DetailsView } from './details-view.js';
 import { NOTICES, readNotice } from './notice.js';
+import { initThemeSwitcher } from './theme.js';
 import type { MovieItem } from './types/movie.js';
 
 function readItemId(search: string): string | null {
@@ -109,6 +110,7 @@ async function initDetailsPage(id: string): Promise<void> {
   }
 }
 
+initThemeSwitcher(window.localStorage);
 showInitialNotice();
 
 if (itemId === null || itemId.trim() === '') {

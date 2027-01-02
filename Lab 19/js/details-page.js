@@ -7,6 +7,7 @@ import { retry } from './retry.js';
 import { describeError } from './load-state.js';
 import { renderDetailsState } from './details-view.js';
 import { NOTICES, readNotice } from './notice.js';
+import { initThemeSwitcher } from './theme.js';
 function readItemId(search) {
     return new URLSearchParams(search).get('id');
 }
@@ -87,6 +88,7 @@ async function initDetailsPage(id) {
         }
     }
 }
+initThemeSwitcher(window.localStorage);
 showInitialNotice();
 if (itemId === null || itemId.trim() === '') {
     renderDetailsState(view, { status: 'not-found' }, () => { });

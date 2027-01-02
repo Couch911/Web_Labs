@@ -6,6 +6,7 @@ export interface RenderCatalogOptions {
   category?: string;
   categoryLabel?: string;
   totalCount?: number;
+  favorites?: ReadonlySet<string>;
 }
 
 export function createEmptyState(options: RenderCatalogOptions = {}): HTMLLIElement {
@@ -66,7 +67,10 @@ export function renderCatalog(
   }
 
   const query = options.query ?? '';
-  const cards = items.map((item, index) => createCard(item, template, query, index < 2, index));
+  const favorites = options.favorites ?? new Set<string>();
+  const cards = items.map((item, index) =>
+    createCard(item, template, query, index < 2, index, favorites.has(item.id)),
+  );
   container.replaceChildren(...cards);
   return cards.length;
 }

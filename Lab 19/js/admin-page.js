@@ -8,6 +8,8 @@ import { createService } from './create-service.js';
 import { retry } from './retry.js';
 import { describeError } from './load-state.js';
 import { setPending } from './form-state.js';
+import { initThemeSwitcher } from './theme.js';
+initThemeSwitcher(window.localStorage);
 const form = requireElement('#item-form', HTMLFormElement);
 const summaryEl = requireElement('.form__summary', HTMLElement);
 const statusEl = requireElement('.form__status', HTMLElement);

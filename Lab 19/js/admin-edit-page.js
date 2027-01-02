@@ -10,6 +10,8 @@ import { retry } from './retry.js';
 import { describeError } from './load-state.js';
 import { fillItemForm, setPending } from './form-state.js';
 import { diffItem, isEmptyPatch } from './item-diff.js';
+import { initThemeSwitcher } from './theme.js';
+initThemeSwitcher(window.localStorage);
 function readItemId(search) {
     return new URLSearchParams(search).get('id');
 }

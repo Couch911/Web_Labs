@@ -2,7 +2,18 @@ import { DEFAULT_QUERY, type CatalogQuery } from './types/catalog-query.js';
 import { REQUEST_TIMEOUT_MS, readDataSource } from './config.js';
 import { requireElement } from './dom.js';
 import { debounce } from './debounce.js';
-import { handleCatalogClick } from './actions.js';
+import {
+  handleCatalogClick,
+  renderFavoritesCount,
+  syncCardFavoriteButtons,
+} from './actions.js';
+import {
+  FAVORITES_KEY,
+  loadFavorites,
+  saveFavorites,
+  toggleFavoriteId,
+} from './storage.js';
+import { initThemeSwitcher } from './theme.js';
 import { isAbortError } from './errors.js';
 import { createLatestRequest, withTimeout } from './latest-request.js';
 import { createService } from './create-service.js';
@@ -42,6 +53,12 @@ const nextSignal = createLatestRequest();
 let currentQuery: CatalogQuery = readCatalogQuery(
   new URLSearchParams(window.location.search),
 );
+let favorites: ReadonlySet<string> = loadFavorites(window.localStorage);
+
+function showStorageWarning(): void {
+  view.notice.textContent = 'Не вдалося зберегти налаштування у сховищі браузера.';
+  view.notice.hidden = false;
+}
 
 function buildUrlForQuery(query: CatalogQuery): URL {
   const url = new URL(window.location.href);
@@ -100,7 +117,7 @@ async function loadCatalog(
 
     if (pageData.data.length === 0) {
       await updateWithTransition(() =>
-        renderCatalogState(view, { status: 'empty' }, currentQuery),
+        renderCatalogState(view, { status: 'empty' }, currentQuery, favorites),
       );
     } else {
       await updateWithTransition(() =>
@@ -108,6 +125,7 @@ async function loadCatalog(
           view,
           { status: 'success', data: pageData },
           currentQuery,
+          favorites,
         ),
       );
     }
@@ -191,7 +209,23 @@ view.retryButton.addEventListener('click', () => {
 });
 
 view.list.addEventListener('click', (event: MouseEvent) => {
-  handleCatalogClick(event, view.list, view.favoritesCounter);
+  handleCatalogClick(event, view.list, view.favoritesCounter, (id) => {
+    favorites = toggleFavoriteId(favorites, id);
+    renderFavoritesCount(favorites.size, view.favoritesCounter);
+    if (!saveFavorites(window.localStorage, favorites)) {
+      showStorageWarning();
+    }
+    return favorites.has(id);
+  });
+});
+
+window.addEventListener('storage', (event: StorageEvent) => {
+  if (event.key !== FAVORITES_KEY) {
+    return;
+  }
+  favorites = loadFavorites(window.localStorage);
+  syncCardFavoriteButtons(view.list, favorites);
+  renderFavoritesCount(favorites.size, view.favoritesCounter);
 });
 
 window.addEventListener('popstate', () => {
@@ -200,6 +234,8 @@ window.addEventListener('popstate', () => {
   void loadCatalog(restored, { historyMode: 'none' });
 });
 
+initThemeSwitcher(window.localStorage, document.documentElement, showStorageWarning);
+renderFavoritesCount(favorites.size, view.favoritesCounter);
 showInitialNotice();
 fillFilterForm(filtersForm, currentQuery);
 void loadCatalog(currentQuery, { historyMode: 'none' });

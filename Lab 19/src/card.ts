@@ -11,6 +11,7 @@ export function createCard(
   query = '',
   eager = false,
   index = 0,
+  isFavorite = false,
 ): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
   const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
@@ -72,7 +73,8 @@ export function createCard(
   detailsLink.setAttribute('aria-label', `Детальніше про ${item.title}`);
 
   const favBtn = requireElement('[data-action="favorite"]', HTMLButtonElement, card);
-  favBtn.setAttribute('aria-pressed', 'false');
+  favBtn.setAttribute('aria-pressed', String(isFavorite));
+  favBtn.textContent = isFavorite ? 'У вибраному' : 'У вибране';
 
   const descBtn = requireElement(
     '[data-action="toggle-description"]',

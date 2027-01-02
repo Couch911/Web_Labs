@@ -9,11 +9,9 @@ const POSITION_FORMS = {
     many: 'позицій',
     other: 'позиції',
 };
-function toggleFavorite(button) {
-    const isPressed = button.getAttribute('aria-pressed') === 'true';
-    const nextState = !isPressed;
-    button.setAttribute('aria-pressed', String(nextState));
-    button.textContent = nextState ? 'У вибраному' : 'У вибране';
+function setFavoriteButtonState(button, isFavorite) {
+    button.setAttribute('aria-pressed', String(isFavorite));
+    button.textContent = isFavorite ? 'У вибраному' : 'У вибране';
 }
 function toggleDescription(button, card) {
     const descriptionId = button.getAttribute('aria-controls');
@@ -30,27 +28,28 @@ function toggleDescription(button, card) {
     button.textContent = nextState ? 'Сховати опис' : 'Показати опис';
     description.hidden = !nextState;
 }
-export function updateFavoritesCounter(catalogList, counterElement) {
-    const count = catalogList.querySelectorAll('[data-action="favorite"][aria-pressed="true"]').length;
+export function renderFavoritesCount(count, counterElement) {
     const word = pluralize(count, POSITION_FORMS);
     counterElement.textContent = `У вибраному: ${count} ${word}`;
 }
-function runAction(action, button, card, list, counterElement) {
-    switch (action) {
-        case 'favorite':
-            toggleFavorite(button);
-            updateFavoritesCounter(list, counterElement);
-            break;
-        case 'toggle-description':
-            toggleDescription(button, card);
-            break;
-        default: {
-            const unreachable = action;
-            throw new Error(`Невідома дія ${String(unreachable)}`);
+export function updateFavoritesCounter(catalogList, counterElement) {
+    const count = catalogList.querySelectorAll('[data-action="favorite"][aria-pressed="true"]').length;
+    renderFavoritesCount(count, counterElement);
+}
+export function syncCardFavoriteButtons(catalogList, favorites) {
+    const cards = catalogList.querySelectorAll('.card');
+    for (const card of cards) {
+        if (!(card instanceof HTMLElement)) {
+            continue;
+        }
+        const id = card.dataset.id;
+        const button = card.querySelector('[data-action="favorite"]');
+        if (id !== undefined && button instanceof HTMLButtonElement) {
+            setFavoriteButtonState(button, favorites.has(id));
         }
     }
 }
-export function handleCatalogClick(event, list, counterElement) {
+export function handleCatalogClick(event, list, counterElement, onToggleFavorite) {
     if (!(event.target instanceof Element)) {
         return;
     }
@@ -63,9 +62,30 @@ export function handleCatalogClick(event, list, counterElement) {
     }
     const card = button.closest('.card');
     const action = button.dataset.action;
-    if (card === null || !isCardAction(action)) {
+    if (!(card instanceof HTMLElement) || !isCardAction(action)) {
         return;
     }
-    runAction(action, button, card, list, counterElement);
+    switch (action) {
+        case 'favorite': {
+            const id = card.dataset.id;
+            if (id !== undefined && onToggleFavorite !== undefined) {
+                const nextState = onToggleFavorite(id);
+                setFavoriteButtonState(button, nextState);
+            }
+            else {
+                const nextState = button.getAttribute('aria-pressed') !== 'true';
+                setFavoriteButtonState(button, nextState);
+                updateFavoritesCounter(list, counterElement);
+            }
+            break;
+        }
+        case 'toggle-description':
+            toggleDescription(button, card);
+            break;
+        default: {
+            const unreachable = action;
+            throw new Error(`Невідома дія ${String(unreachable)}`);
+        }
+    }
 }
 //# sourceMappingURL=actions.js.map
