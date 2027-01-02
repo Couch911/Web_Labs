@@ -1,12 +1,28 @@
 import type { Category, MovieItem, NewMovieItem } from './types/movie.js';
 import type { Review } from './types/review.js';
-import { PER_PAGE, type CatalogQuery, type Page } from './types/catalog-query.js';
+import {
+  PER_PAGE,
+  type CatalogQuery,
+  type Page,
+} from './types/catalog-query.js';
 import type { MovieItemPatch } from './types/movie-patch.js';
 import type { MovieService } from './movie-service.js';
 import { normalize } from './collection.js';
 import { buildCatalogParams } from './catalog-query.js';
-import { HttpError, NetworkError, NotFoundError, ParseError, isAbortError } from './errors.js';
-import { isMovieItem, isReview, parseList, parseOne, parsePageResponse } from './parse.js';
+import {
+  HttpError,
+  NetworkError,
+  NotFoundError,
+  ParseError,
+  isAbortError,
+} from './errors.js';
+import {
+  isMovieItem,
+  isReview,
+  parseList,
+  parseOne,
+  parsePageResponse,
+} from './parse.js';
 
 export type FetchFn = typeof fetch;
 export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
@@ -91,7 +107,11 @@ export function createHttpService(
     signal?: AbortSignal,
   ): Promise<T[]> {
     const url = buildUrl(baseUrl, path, params);
-    const text = await requestText(fetchFn, url, createRequestInit('GET', undefined, signal));
+    const text = await requestText(
+      fetchFn,
+      url,
+      createRequestInit('GET', undefined, signal),
+    );
     return parseOrThrow(() => parseList(text, isItem));
   }
 
@@ -126,8 +146,16 @@ export function createHttpService(
       query: CatalogQuery,
       signal?: AbortSignal,
     ): Promise<Page<MovieItem>> {
-      const url = buildUrl(baseUrl, 'items', buildCatalogParams(query, PER_PAGE));
-      const text = await requestText(fetchFn, url, createRequestInit('GET', undefined, signal));
+      const url = buildUrl(
+        baseUrl,
+        'items',
+        buildCatalogParams(query, PER_PAGE),
+      );
+      const text = await requestText(
+        fetchFn,
+        url,
+        createRequestInit('GET', undefined, signal),
+      );
       const page = parseOrThrow(() => parsePageResponse(text, isMovieItem));
       if (page === null) {
         throw new ParseError();
@@ -190,7 +218,11 @@ export function createHttpService(
     async deleteItem(id: string, signal?: AbortSignal): Promise<void> {
       const url = buildUrl(baseUrl, `items/${encodeURIComponent(id)}`);
       try {
-        await requestText(fetchFn, url, createRequestInit('DELETE', undefined, signal));
+        await requestText(
+          fetchFn,
+          url,
+          createRequestInit('DELETE', undefined, signal),
+        );
       } catch (error: unknown) {
         if (error instanceof HttpError && error.status === 404) {
           throw new NotFoundError(id);

@@ -24,7 +24,10 @@ const form = requireElement('#item-form', HTMLFormElement);
 const summaryEl = requireElement('.form__summary', HTMLElement);
 const statusEl = requireElement('.form__status', HTMLElement);
 const requestErrorBox = requireElement('.form__request-error', HTMLElement);
-const requestErrorMessage = requireElement('.form__request-error .catalog-error__message', HTMLParagraphElement);
+const requestErrorMessage = requireElement(
+  '.form__request-error .catalog-error__message',
+  HTMLParagraphElement,
+);
 const tableBody = requireElement('.data-table__body', HTMLTableSectionElement);
 
 const service = createService(

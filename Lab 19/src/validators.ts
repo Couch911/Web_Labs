@@ -4,9 +4,9 @@ import type { ValidationContext, Validator } from './types/validation.js';
 
 export function validateTrimmedMinLength(min: number): Validator {
   return (value: string): string => {
-    const trimmed = String(value ?? '').trim();
+    const trimmed = value.trim();
     if (trimmed.length < min) {
-      return `Введіть щонайменше ${min} символів без урахування крайніх пробілів`;
+      return `Введіть щонайменше ${String(min)} символів без урахування крайніх пробілів`;
     }
     return '';
   };
@@ -14,9 +14,9 @@ export function validateTrimmedMinLength(min: number): Validator {
 
 export function validateOptionalTrimmedMinLength(min: number): Validator {
   return (value: string): string => {
-    const trimmed = String(value ?? '').trim();
+    const trimmed = value.trim();
     if (trimmed !== '' && trimmed.length < min) {
-      return `Коментар має містити щонайменше ${min} символів без урахування пробілів`;
+      return `Коментар має містити щонайменше ${String(min)} символів без урахування пробілів`;
     }
     return '';
   };
@@ -52,7 +52,7 @@ export function validateSeriesDuration(
   value: string,
   context: ValidationContext,
 ): string {
-  const code = String(context.values?.code ?? '').trim();
+  const code = (context.values?.code ?? '').trim();
   const duration = Number(value);
   if (code.startsWith('SR-') && Number.isFinite(duration) && duration < 60) {
     return 'Для серіалу (код SR-...) тривалість має бути щонайменше 60 хв';

@@ -18,17 +18,22 @@ export type LookupResult =
 const collator = new Intl.Collator('uk-UA');
 
 export function normalize(text: string): string {
-  return String(text ?? '').trim().toLocaleLowerCase('uk-UA');
+  return text.trim().toLocaleLowerCase('uk-UA');
 }
 
-export function matchesQuery(item: MovieItem, normalizedQuery: string): boolean {
+export function matchesQuery(
+  item: MovieItem,
+  normalizedQuery: string,
+): boolean {
   if (normalizedQuery === '') {
     return true;
   }
 
-  return normalize(item.title).includes(normalizedQuery)
-    || normalize(item.summary).includes(normalizedQuery)
-    || normalize(item.description).includes(normalizedQuery);
+  return (
+    normalize(item.title).includes(normalizedQuery) ||
+    normalize(item.summary).includes(normalizedQuery) ||
+    normalize(item.description).includes(normalizedQuery)
+  );
 }
 
 export function filterByQuery(
@@ -46,7 +51,7 @@ export function filterByCategory(
   items: readonly MovieItem[],
   category: Category | 'all',
 ): MovieItem[] {
-  if (!category || category === 'all') {
+  if (category === 'all') {
     return [...items];
   }
   return items.filter((item) => item.category === category);
@@ -59,7 +64,7 @@ export function filterByWatched(
   if (!watchedOnly) {
     return [...items];
   }
-  return items.filter((item) => Boolean(item.watched));
+  return items.filter((item) => item.watched);
 }
 
 export function compareByTitle(a: MovieItem, b: MovieItem): number {
@@ -108,13 +113,16 @@ export function calculateStats(items: readonly MovieItem[]): CatalogStats {
     availableCount: 0,
   };
 
-  const acc = items.reduce((result, item) => ({
-    count: result.count + 1,
-    totalDuration: result.totalDuration + item.duration,
-    minDuration: Math.min(result.minDuration, item.duration),
-    maxDuration: Math.max(result.maxDuration, item.duration),
-    availableCount: result.availableCount + (item.available ? 1 : 0),
-  }), initial);
+  const acc = items.reduce(
+    (result, item) => ({
+      count: result.count + 1,
+      totalDuration: result.totalDuration + item.duration,
+      minDuration: Math.min(result.minDuration, item.duration),
+      maxDuration: Math.max(result.maxDuration, item.duration),
+      availableCount: result.availableCount + (item.available ? 1 : 0),
+    }),
+    initial,
+  );
 
   return {
     count: acc.count,

@@ -1,21 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- include: theme-script.html -->
-    <meta name="description" content="Головна сторінка каталогу фільмів та серіалів. Пошук, фільтрація та перелік доступних для перегляду стрічок.">
-    <link rel="canonical" href="https://kostiantyn-bondarenko.github.io/movie-catalog/index.html">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="uk_UA">
-    <meta property="og:title" content="Каталог фільмів та серіалів">
-    <meta property="og:description" content="Пошук, фільтрація за жанрами, сортування та детальні картки фільмів і серіалів.">
-    <meta property="og:url" content="https://kostiantyn-bondarenko.github.io/movie-catalog/index.html">
-    <meta property="og:image" content="https://kostiantyn-bondarenko.github.io/movie-catalog/images/fm-001-960.webp">
+    <meta
+      name="description"
+      content="Головна сторінка каталогу фільмів та серіалів. Пошук, фільтрація та перелік доступних для перегляду стрічок."
+    />
+    <link
+      rel="canonical"
+      href="https://kostiantyn-bondarenko.github.io/movie-catalog/index.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content="Каталог фільмів та серіалів" />
+    <meta
+      property="og:description"
+      content="Пошук, фільтрація за жанрами, сортування та детальні картки фільмів і серіалів."
+    />
+    <meta
+      property="og:url"
+      content="https://kostiantyn-bondarenko.github.io/movie-catalog/index.html"
+    />
+    <meta
+      property="og:image"
+      content="https://kostiantyn-bondarenko.github.io/movie-catalog/images/fm-001-960.webp"
+    />
     <title>Каталог – Каталог фільмів та серіалів</title>
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -26,123 +41,270 @@
         "url": "https://kostiantyn-bondarenko.github.io/movie-catalog/index.html"
       }
     </script>
-</head>
-<body>
+  </head>
+  <body>
     <a class="skip-link" href="#main-content">Перейти до змісту</a>
 
     <!-- include: site-header.html -->
 
     <nav class="page-nav" aria-label="На цій сторінці">
-        <h2 class="page-nav__heading">Швидкий перехід по сторінці</h2>
-        <ul class="page-nav__list">
-            <li class="page-nav__item"><a class="page-nav__link" href="#about">Про розробника</a></li>
-            <li class="page-nav__item"><a class="page-nav__link" href="#filters">Фільтри</a></li>
-            <li class="page-nav__item"><a class="page-nav__link" href="#catalog">Каталог фільмів</a></li>
-            <li class="page-nav__item"><a class="page-nav__link" href="#contacts">Контакти</a></li>
-        </ul>
+      <h2 class="page-nav__heading">Швидкий перехід по сторінці</h2>
+      <ul class="page-nav__list">
+        <li class="page-nav__item">
+          <a class="page-nav__link" href="#about">Про розробника</a>
+        </li>
+        <li class="page-nav__item">
+          <a class="page-nav__link" href="#filters">Фільтри</a>
+        </li>
+        <li class="page-nav__item">
+          <a class="page-nav__link" href="#catalog">Каталог фільмів</a>
+        </li>
+        <li class="page-nav__item">
+          <a class="page-nav__link" href="#contacts">Контакти</a>
+        </li>
+      </ul>
     </nav>
 
     <main id="main-content" class="page-main page-main--catalog">
-        <article id="about" class="prose">
-            <h2>Про проєкт</h2>
-            <p>Вебзастосунок для перегляду, пошуку та впорядкування каталогу фільмів і серіалів із детальними описами, переліком видань та відгуками.</p>
-        </article>
+      <article id="about" class="prose">
+        <h2>Про проєкт</h2>
+        <p>
+          Вебзастосунок для перегляду, пошуку та впорядкування каталогу фільмів
+          і серіалів із детальними описами, переліком видань та відгуками.
+        </p>
+      </article>
 
-        <section id="filters">
-            <h2>Пошук та фільтрація</h2>
-            <form class="form filters-form" action="#" method="get">
-                <p class="form__group filters-form__search">
-                    <label class="form__label" for="search-title">Назва фільму або серіалу:</label>
-                    <input class="form__field" type="search" id="search-title" name="search" placeholder="Наприклад, Матриця">
-                </p>
-                <p class="form__group filters-form__sort">
-                    <label class="form__label" for="sort-select">Сортування:</label>
-                    <select class="form__field" id="sort-select" name="sort">
-                        <option value="title-asc">За назвою (А–Я)</option>
-                        <option value="duration-asc">За тривалістю (зростання)</option>
-                        <option value="duration-desc">За тривалістю (спадання)</option>
-                        <option value="date-desc">За датою (спочатку новіші)</option>
-                    </select>
-                </p>
-                <fieldset class="form__fieldset chips">
-                    <legend class="form__legend">Категорія</legend>
-                    <div class="chips__list">
-                        <label class="chip"><input class="chip__input" type="radio" name="category" value="all" checked> Усі жанри</label>
-                        <label class="chip"><input class="chip__input" type="radio" name="category" value="action"> Бойовик</label>
-                        <label class="chip"><input class="chip__input" type="radio" name="category" value="scifi"> Фантастика</label>
-                        <label class="chip"><input class="chip__input" type="radio" name="category" value="drama"> Драма</label>
-                        <label class="chip"><input class="chip__input" type="radio" name="category" value="adventure"> Пригоди</label>
-                        <label class="chip"><input class="chip__input" type="radio" name="category" value="history"> Історія</label>
-                        <label class="chip"><input class="chip__input" type="radio" name="category" value="thriller"> Трилер</label>
-                        <label class="chip"><input class="chip__input" type="radio" name="category" value="comedy"> Комедія</label>
-                    </div>
-                </fieldset>
-                <p class="form__group filters-form__check">
-                    <input class="form__check" type="checkbox" id="watched-only" name="watched">
-                    <label class="form__check-label" for="watched-only">Тільки переглянуті</label>
-                </p>
-                <p class="form__actions filters-form__actions">
-                    <button class="button button--primary" type="submit">Застосувати фільтри</button>
-                    <button class="button button--secondary" type="reset">Очистити</button>
-                </p>
-            </form>
-        </section>
-
-        <section id="catalog">
-            <h1 id="catalog-heading" tabindex="-1">Каталог</h1>
-            <p class="catalog-notice" role="status" aria-live="polite" hidden></p>
-            <p class="catalog-results" role="status" aria-live="polite"></p>
-            <dl class="stats" aria-label="Статистика каталогу"></dl>
-            <noscript>
-                <p class="catalog-list__empty">Для відображення каталогу увімкніть JavaScript у налаштуваннях браузера.</p>
-            </noscript>
-            <div class="catalog-empty catalog-list__empty" hidden>
-                <p class="catalog-empty__message"></p>
-                <button class="button button--secondary" type="button" data-action="reset-filters">Скинути фільтри</button>
+      <section id="filters">
+        <h2>Пошук та фільтрація</h2>
+        <form class="form filters-form" action="#" method="get">
+          <p class="form__group filters-form__search">
+            <label class="form__label" for="search-title"
+              >Назва фільму або серіалу:</label
+            >
+            <input
+              class="form__field"
+              type="search"
+              id="search-title"
+              name="search"
+              placeholder="Наприклад, Матриця"
+            />
+          </p>
+          <p class="form__group filters-form__sort">
+            <label class="form__label" for="sort-select">Сортування:</label>
+            <select class="form__field" id="sort-select" name="sort">
+              <option value="title-asc">За назвою (А–Я)</option>
+              <option value="duration-asc">За тривалістю (зростання)</option>
+              <option value="duration-desc">За тривалістю (спадання)</option>
+              <option value="date-desc">За датою (спочатку новіші)</option>
+            </select>
+          </p>
+          <fieldset class="form__fieldset chips">
+            <legend class="form__legend">Категорія</legend>
+            <div class="chips__list">
+              <label class="chip"
+                ><input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="all"
+                  checked
+                />
+                Усі жанри</label
+              >
+              <label class="chip"
+                ><input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="action"
+                />
+                Бойовик</label
+              >
+              <label class="chip"
+                ><input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="scifi"
+                />
+                Фантастика</label
+              >
+              <label class="chip"
+                ><input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="drama"
+                />
+                Драма</label
+              >
+              <label class="chip"
+                ><input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="adventure"
+                />
+                Пригоди</label
+              >
+              <label class="chip"
+                ><input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="history"
+                />
+                Історія</label
+              >
+              <label class="chip"
+                ><input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="thriller"
+                />
+                Трилер</label
+              >
+              <label class="chip"
+                ><input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="comedy"
+                />
+                Комедія</label
+              >
             </div>
-            <div class="catalog-error" role="alert" hidden>
-                <p class="catalog-error__message"></p>
-                <button class="button button--primary" type="button" data-action="retry-load" hidden>Спробувати ще раз</button>
-            </div>
-            <ul class="catalog-list"></ul>
-            <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden></nav>
-            <template id="card-template">
-                <li class="catalog-list__item">
-                    <article class="card">
-                        <h3 class="card__title"><a class="card__title-link" href="details.html">Назва</a></h3>
-                        <a class="card__image-link" href="details.html">
-                            <img class="card__image" src="interstellar.jpg" alt="" width="200" loading="lazy">
-                        </a>
-                        <div class="card__tags">
-                            <p class="card__genre"></p>
-                            <p class="card__status"></p>
-                        </div>
-                        <p class="card__meta"><strong>Рік:</strong> <time class="card__year" datetime=""></time></p>
-                        <div class="card__body">
-                            <p class="card__summary"></p>
-                            <p class="card__description" hidden></p>
-                        </div>
-                        <div class="card__footer">
-                            <p class="card__meta"><strong>Тривалість:</strong> <data class="card__duration" value=""></data></p>
-                            <a class="card__link" href="details.html">Детальніше</a>
-                            <div class="card__actions">
-                                <button class="button button--secondary button--small" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
-                                <button class="button button--secondary button--small" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
-                            </div>
-                        </div>
-                    </article>
-                </li>
-            </template>
-        </section>
+          </fieldset>
+          <p class="form__group filters-form__check">
+            <input
+              class="form__check"
+              type="checkbox"
+              id="watched-only"
+              name="watched"
+            />
+            <label class="form__check-label" for="watched-only"
+              >Тільки переглянуті</label
+            >
+          </p>
+          <p class="form__actions filters-form__actions">
+            <button class="button button--primary" type="submit">
+              Застосувати фільтри
+            </button>
+            <button class="button button--secondary" type="reset">
+              Очистити
+            </button>
+          </p>
+        </form>
+      </section>
 
-        <aside class="fact-box">
-            <h2>Цікавий факт</h2>
-            <p>Сумарна тривалість усіх фільмів та серіалів у каталозі становить понад 23 години.</p>
-        </aside>
+      <section id="catalog">
+        <h1 id="catalog-heading" tabindex="-1">Каталог</h1>
+        <p class="catalog-notice" role="status" aria-live="polite" hidden></p>
+        <p class="catalog-results" role="status" aria-live="polite"></p>
+        <dl class="stats" aria-label="Статистика каталогу"></dl>
+        <noscript>
+          <p class="catalog-list__empty">
+            Для відображення каталогу увімкніть JavaScript у налаштуваннях
+            браузера.
+          </p>
+        </noscript>
+        <div class="catalog-empty catalog-list__empty" hidden>
+          <p class="catalog-empty__message"></p>
+          <button
+            class="button button--secondary"
+            type="button"
+            data-action="reset-filters"
+          >
+            Скинути фільтри
+          </button>
+        </div>
+        <div class="catalog-error" role="alert" hidden>
+          <p class="catalog-error__message"></p>
+          <button
+            class="button button--primary"
+            type="button"
+            data-action="retry-load"
+            hidden
+          >
+            Спробувати ще раз
+          </button>
+        </div>
+        <ul class="catalog-list"></ul>
+        <nav
+          id="pagination"
+          class="pagination"
+          aria-label="Сторінки каталогу"
+          hidden
+        ></nav>
+        <template id="card-template">
+          <li class="catalog-list__item">
+            <article class="card">
+              <h3 class="card__title">
+                <a class="card__title-link" href="details.html">Назва</a>
+              </h3>
+              <a class="card__image-link" href="details.html">
+                <img
+                  class="card__image"
+                  src="interstellar.jpg"
+                  alt=""
+                  width="200"
+                  loading="lazy"
+                />
+              </a>
+              <div class="card__tags">
+                <p class="card__genre"></p>
+                <p class="card__status"></p>
+              </div>
+              <p class="card__meta">
+                <strong>Рік:</strong>
+                <time class="card__year" datetime=""></time>
+              </p>
+              <div class="card__body">
+                <p class="card__summary"></p>
+                <p class="card__description" hidden></p>
+              </div>
+              <div class="card__footer">
+                <p class="card__meta">
+                  <strong>Тривалість:</strong>
+                  <data class="card__duration" value=""></data>
+                </p>
+                <a class="card__link" href="details.html">Детальніше</a>
+                <div class="card__actions">
+                  <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    data-action="favorite"
+                    aria-pressed="false"
+                  >
+                    У вибране
+                  </button>
+                  <button
+                    class="button button--secondary button--small"
+                    type="button"
+                    data-action="toggle-description"
+                    aria-expanded="false"
+                  >
+                    Показати опис
+                  </button>
+                </div>
+              </div>
+            </article>
+          </li>
+        </template>
+      </section>
+
+      <aside class="fact-box">
+        <h2>Цікавий факт</h2>
+        <p>
+          Сумарна тривалість усіх фільмів та серіалів у каталозі становить понад
+          23 години.
+        </p>
+      </aside>
     </main>
 
     <!-- include: site-footer.html -->
 
     <script type="module" src="/src/main.ts"></script>
-</body>
+  </body>
 </html>

@@ -1,4 +1,10 @@
-import { HttpError, NetworkError, NotFoundError, ParseError, isTimeoutError } from './errors.js';
+import {
+  HttpError,
+  NetworkError,
+  NotFoundError,
+  ParseError,
+  isTimeoutError,
+} from './errors.js';
 
 export type LoadState<T> =
   | { status: 'loading' }

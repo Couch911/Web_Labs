@@ -1,5 +1,9 @@
 import type { SortKey } from './types/filter-state.js';
-import { DEFAULT_QUERY, PER_PAGE, type CatalogQuery } from './types/catalog-query.js';
+import {
+  DEFAULT_QUERY,
+  PER_PAGE,
+  type CatalogQuery,
+} from './types/catalog-query.js';
 import { normalize } from './collection.js';
 import { isCategoryFilter, isSortKey } from './guards.js';
 

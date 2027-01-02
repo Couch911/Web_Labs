@@ -2,7 +2,12 @@ import type { MovieItem } from './types/movie.js';
 import { requireElement } from './dom.js';
 import { buildDetailsUrl } from './format.js';
 import { createHighlightedText } from './highlight.js';
-import { CARD_SIZES, IMAGE_WIDTHS, buildImagePath, buildSrcset } from './images.js';
+import {
+  CARD_SIZES,
+  IMAGE_WIDTHS,
+  buildImagePath,
+  buildSrcset,
+} from './images.js';
 import { setTransitionName } from './motion.js';
 
 export function createCard(
@@ -14,7 +19,11 @@ export function createCard(
   isFavorite = false,
 ): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
-  const listItem = requireElement('.catalog-list__item', HTMLLIElement, fragment);
+  const listItem = requireElement(
+    '.catalog-list__item',
+    HTMLLIElement,
+    fragment,
+  );
   listItem.style.setProperty('--index', String(Math.min(index, 8)));
   const card = requireElement('.card', HTMLElement, listItem);
 
@@ -24,11 +33,19 @@ export function createCard(
   card.dataset.id = item.id;
   card.dataset.available = String(item.available);
 
-  const titleLink = requireElement('.card__title-link', HTMLAnchorElement, card);
+  const titleLink = requireElement(
+    '.card__title-link',
+    HTMLAnchorElement,
+    card,
+  );
   titleLink.href = detailsUrl;
   titleLink.replaceChildren(...createHighlightedText(item.title, query));
 
-  const imageLink = requireElement('.card__image-link', HTMLAnchorElement, card);
+  const imageLink = requireElement(
+    '.card__image-link',
+    HTMLAnchorElement,
+    card,
+  );
   imageLink.href = detailsUrl;
 
   const image = requireElement('.card__image', HTMLImageElement, card);
@@ -44,7 +61,8 @@ export function createCard(
   image.alt = item.posterAlt;
   setTransitionName(image, item.id);
 
-  requireElement('.card__genre', HTMLParagraphElement, card).textContent = item.categoryLabel;
+  requireElement('.card__genre', HTMLParagraphElement, card).textContent =
+    item.categoryLabel;
 
   const statusEl = requireElement('.card__status', HTMLParagraphElement, card);
   if (!item.available) {
@@ -57,22 +75,31 @@ export function createCard(
   yearEl.dateTime = String(item.year);
   yearEl.textContent = String(item.year);
 
-  requireElement('.card__summary', HTMLParagraphElement, card).textContent = item.summary;
+  requireElement('.card__summary', HTMLParagraphElement, card).textContent =
+    item.summary;
 
-  const fullDescription = requireElement('.card__description', HTMLParagraphElement, card);
+  const fullDescription = requireElement(
+    '.card__description',
+    HTMLParagraphElement,
+    card,
+  );
   fullDescription.id = descriptionId;
   fullDescription.textContent = item.description;
   fullDescription.hidden = true;
 
   const durationEl = requireElement('.card__duration', HTMLDataElement, card);
   durationEl.value = String(item.duration);
-  durationEl.textContent = `${item.duration} хв`;
+  durationEl.textContent = `${String(item.duration)} хв`;
 
   const detailsLink = requireElement('.card__link', HTMLAnchorElement, card);
   detailsLink.href = detailsUrl;
   detailsLink.setAttribute('aria-label', `Детальніше про ${item.title}`);
 
-  const favBtn = requireElement('[data-action="favorite"]', HTMLButtonElement, card);
+  const favBtn = requireElement(
+    '[data-action="favorite"]',
+    HTMLButtonElement,
+    card,
+  );
   favBtn.setAttribute('aria-pressed', String(isFavorite));
   favBtn.textContent = isFavorite ? 'У вибраному' : 'У вибране';
 

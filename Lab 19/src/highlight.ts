@@ -17,9 +17,5 @@ export function createHighlightedText(
   const mark = document.createElement('mark');
   mark.textContent = text.slice(index, index + needle.length);
 
-  return [
-    text.slice(0, index),
-    mark,
-    text.slice(index + needle.length),
-  ];
+  return [text.slice(0, index), mark, text.slice(index + needle.length)];
 }

@@ -22,7 +22,9 @@ export function renderStats(stats: CatalogStats, container: HTMLElement): void {
     createStatItem('Знайдено позицій', String(stats.count)),
     createStatItem(
       'Середня тривалість',
-      stats.averageDuration === null ? '—' : formatDuration(stats.averageDuration),
+      stats.averageDuration === null
+        ? '—'
+        : formatDuration(stats.averageDuration),
     ),
     createStatItem(
       'Мінімальна',

@@ -1,12 +1,12 @@
 export type FormField =
-  | HTMLInputElement
-  | HTMLSelectElement
-  | HTMLTextAreaElement;
+  HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 export function isFormField(element: Element): element is FormField {
-  return element instanceof HTMLInputElement
-    || element instanceof HTMLSelectElement
-    || element instanceof HTMLTextAreaElement;
+  return (
+    element instanceof HTMLInputElement ||
+    element instanceof HTMLSelectElement ||
+    element instanceof HTMLTextAreaElement
+  );
 }
 
 export function getFields(form: HTMLFormElement): FormField[] {

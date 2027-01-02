@@ -1,6 +1,10 @@
 import type { Category, MovieItem, NewMovieItem } from './types/movie.js';
 import type { Review } from './types/review.js';
-import { PER_PAGE, type CatalogQuery, type Page } from './types/catalog-query.js';
+import {
+  PER_PAGE,
+  type CatalogQuery,
+  type Page,
+} from './types/catalog-query.js';
 import type { MovieItemPatch } from './types/movie-patch.js';
 import type { MovieService } from './movie-service.js';
 import { catalogItems } from './data.js';
@@ -41,12 +45,15 @@ export function readMockOptions(search: string): MockOptions {
   const failureRate = parseValidNumber(params.get('failureRate'));
 
   const hasValidDelay = fixedDelay !== null && fixedDelay >= 0;
-  const hasValidFailure = failureRate !== null && failureRate >= 0 && failureRate <= 1;
+  const hasValidFailure =
+    failureRate !== null && failureRate >= 0 && failureRate <= 1;
 
   return {
     minDelayMs: hasValidDelay ? fixedDelay : DEFAULT_MOCK_OPTIONS.minDelayMs,
     maxDelayMs: hasValidDelay ? fixedDelay : DEFAULT_MOCK_OPTIONS.maxDelayMs,
-    failureRate: hasValidFailure ? failureRate : DEFAULT_MOCK_OPTIONS.failureRate,
+    failureRate: hasValidFailure
+      ? failureRate
+      : DEFAULT_MOCK_OPTIONS.failureRate,
     random: DEFAULT_MOCK_OPTIONS.random,
     generateId: DEFAULT_MOCK_OPTIONS.generateId,
   };

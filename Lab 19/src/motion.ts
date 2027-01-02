@@ -9,9 +9,7 @@ export function canUseViewTransitions(): boolean {
   );
 }
 
-export async function updateWithTransition(
-  update: () => void,
-): Promise<void> {
+export async function updateWithTransition(update: () => void): Promise<void> {
   if (!canUseViewTransitions()) {
     update();
     return;
@@ -20,9 +18,6 @@ export async function updateWithTransition(
   await transition.finished;
 }
 
-export function setTransitionName(
-  image: HTMLImageElement,
-  id: string,
-): void {
+export function setTransitionName(image: HTMLImageElement, id: string): void {
   image.style.viewTransitionName = `item-${CSS.escape(id)}`;
 }

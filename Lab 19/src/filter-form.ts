@@ -1,7 +1,10 @@
 import type { CatalogQuery } from './types/catalog-query.js';
 import { readFilterState } from './filters.js';
 
-export function readQueryFromForm(form: HTMLFormElement, page = 1): CatalogQuery {
+export function readQueryFromForm(
+  form: HTMLFormElement,
+  page = 1,
+): CatalogQuery {
   const filterState = readFilterState(new FormData(form));
   return {
     query: filterState.search,
@@ -11,7 +14,10 @@ export function readQueryFromForm(form: HTMLFormElement, page = 1): CatalogQuery
   };
 }
 
-export function fillFilterForm(form: HTMLFormElement, query: CatalogQuery): void {
+export function fillFilterForm(
+  form: HTMLFormElement,
+  query: CatalogQuery,
+): void {
   const searchEl = form.elements.namedItem('search');
   if (searchEl instanceof HTMLInputElement) {
     searchEl.value = query.query;

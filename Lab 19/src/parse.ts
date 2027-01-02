@@ -11,52 +11,58 @@ export function isEdition(value: unknown): value is Edition {
   if (!isRecord(value)) {
     return false;
   }
-  return typeof value.format === 'string'
-    && typeof value.resolution === 'string'
-    && typeof value.subtitles === 'string'
-    && typeof value.price === 'number'
-    && Number.isFinite(value.price);
+  return (
+    typeof value.format === 'string' &&
+    typeof value.resolution === 'string' &&
+    typeof value.subtitles === 'string' &&
+    typeof value.price === 'number' &&
+    Number.isFinite(value.price)
+  );
 }
 
 export function isMovieItem(value: unknown): value is MovieItem {
   if (!isRecord(value)) {
     return false;
   }
-  return typeof value.id === 'string'
-    && typeof value.title === 'string'
-    && typeof value.code === 'string'
-    && typeof value.category === 'string'
-    && isCategory(value.category)
-    && typeof value.categoryLabel === 'string'
-    && typeof value.year === 'number'
-    && Number.isFinite(value.year)
-    && typeof value.releaseDate === 'string'
-    && typeof value.duration === 'number'
-    && Number.isFinite(value.duration)
-    && typeof value.addedAt === 'string'
-    && typeof value.poster === 'string'
-    && typeof value.posterAlt === 'string'
-    && typeof value.director === 'string'
-    && typeof value.cast === 'string'
-    && typeof value.summary === 'string'
-    && typeof value.description === 'string'
-    && typeof value.watched === 'boolean'
-    && typeof value.available === 'boolean'
-    && Array.isArray(value.editions)
-    && value.editions.every(isEdition);
+  return (
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    typeof value.code === 'string' &&
+    typeof value.category === 'string' &&
+    isCategory(value.category) &&
+    typeof value.categoryLabel === 'string' &&
+    typeof value.year === 'number' &&
+    Number.isFinite(value.year) &&
+    typeof value.releaseDate === 'string' &&
+    typeof value.duration === 'number' &&
+    Number.isFinite(value.duration) &&
+    typeof value.addedAt === 'string' &&
+    typeof value.poster === 'string' &&
+    typeof value.posterAlt === 'string' &&
+    typeof value.director === 'string' &&
+    typeof value.cast === 'string' &&
+    typeof value.summary === 'string' &&
+    typeof value.description === 'string' &&
+    typeof value.watched === 'boolean' &&
+    typeof value.available === 'boolean' &&
+    Array.isArray(value.editions) &&
+    value.editions.every(isEdition)
+  );
 }
 
 export function isReview(value: unknown): value is Review {
   if (!isRecord(value)) {
     return false;
   }
-  return typeof value.id === 'string'
-    && typeof value.itemId === 'string'
-    && typeof value.author === 'string'
-    && typeof value.rating === 'number'
-    && Number.isFinite(value.rating)
-    && typeof value.comment === 'string'
-    && typeof value.createdAt === 'string';
+  return (
+    typeof value.id === 'string' &&
+    typeof value.itemId === 'string' &&
+    typeof value.author === 'string' &&
+    typeof value.rating === 'number' &&
+    Number.isFinite(value.rating) &&
+    typeof value.comment === 'string' &&
+    typeof value.createdAt === 'string'
+  );
 }
 
 export function parseList<T>(
@@ -91,11 +97,13 @@ export function isPageResponse(value: unknown): value is RawPageResponse {
   if (!isRecord(value)) {
     return false;
   }
-  return typeof value.first === 'number'
-    && (value.prev === null || typeof value.prev === 'number')
-    && typeof value.pages === 'number'
-    && typeof value.items === 'number'
-    && Array.isArray(value.data);
+  return (
+    typeof value.first === 'number' &&
+    (value.prev === null || typeof value.prev === 'number') &&
+    typeof value.pages === 'number' &&
+    typeof value.items === 'number' &&
+    Array.isArray(value.data)
+  );
 }
 
 export function parsePageResponse<T>(

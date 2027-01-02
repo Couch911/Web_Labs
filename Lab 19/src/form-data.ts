@@ -49,9 +49,10 @@ export function formDataToNewItem(
   const watched = formData.has('watched');
 
   const posterFile = formData.get('poster');
-  const poster = posterFile instanceof File && posterFile.name !== ''
-    ? posterFile.name
-    : (existingItem?.poster ?? 'interstellar.jpg');
+  const poster =
+    posterFile instanceof File && posterFile.name !== ''
+      ? posterFile.name
+      : (existingItem?.poster ?? 'interstellar.jpg');
 
   const parsedYear = addedAt.length >= 4 ? Number(addedAt.slice(0, 4)) : 2026;
 
@@ -70,7 +71,10 @@ export function formDataToNewItem(
       posterAlt: existingItem?.posterAlt ?? `Постер «${title}»`,
       director: existingItem?.director ?? 'Не вказано',
       cast: existingItem?.cast ?? 'Не вказано',
-      summary: description !== '' ? description : (existingItem?.summary ?? 'Опис відсутній.'),
+      summary:
+        description !== ''
+          ? description
+          : (existingItem?.summary ?? 'Опис відсутній.'),
       description,
       watched,
       available: existingItem?.available ?? true,
@@ -131,8 +135,8 @@ export function fillForm(form: HTMLFormElement, item: MovieItem): void {
         control.value = String(value ?? '');
       }
     } else if (
-      control instanceof HTMLSelectElement
-      || control instanceof HTMLTextAreaElement
+      control instanceof HTMLSelectElement ||
+      control instanceof HTMLTextAreaElement
     ) {
       control.value = String(value ?? '');
     }

@@ -22,7 +22,10 @@ export function findItemById(
   return items.find((item) => item.id === id) ?? null;
 }
 
-function createSpecRow(termText: string, valueContent: string | HTMLElement): HTMLDivElement {
+function createSpecRow(
+  termText: string,
+  valueContent: string | HTMLElement,
+): HTMLDivElement {
   const row = document.createElement('div');
   row.className = 'specs__row';
 
@@ -77,7 +80,7 @@ function createReviewItem(review: Review): HTMLLIElement {
   time.dateTime = review.createdAt;
   time.textContent = formatDate(review.createdAt);
 
-  meta.append(author, ` · Оцінка: ${review.rating}/5 · `, time);
+  meta.append(author, ` · Оцінка: ${String(review.rating)}/5 · `, time);
 
   const comment = document.createElement('p');
   comment.className = 'reviews__comment';
@@ -115,7 +118,8 @@ function renderReviews(
 
 export function renderDetailsLoading(container: HTMLElement): void {
   const titleSkeleton = document.createElement('div');
-  titleSkeleton.className = 'movie-details__title skeleton-box skeleton-box--title';
+  titleSkeleton.className =
+    'movie-details__title skeleton-box skeleton-box--title';
   titleSkeleton.setAttribute('aria-hidden', 'true');
 
   const overview = document.createElement('div');
@@ -186,7 +190,8 @@ export function renderNotFound(
   heading.textContent = 'Позицію не знайдено';
 
   const text = document.createElement('p');
-  text.textContent = 'Вказаний ідентифікатор відсутній або позиції не існує в каталозі.';
+  text.textContent =
+    'Вказаний ідентифікатор відсутній або позиції не існує в каталозі.';
 
   const backLink = document.createElement('a');
   backLink.href = 'index.html';
@@ -213,24 +218,43 @@ export function renderDetails(
 
   const fragment = document.importNode(template.content, true);
 
-  requireElement('.movie-details__title', HTMLHeadingElement, fragment)
-    .textContent = `${item.title} (${item.year})`;
+  requireElement(
+    '.movie-details__title',
+    HTMLHeadingElement,
+    fragment,
+  ).textContent = `${item.title} (${String(item.year)})`;
 
-  const wideSource = requireElement('.movie-details__source-wide', HTMLSourceElement, fragment);
+  const wideSource = requireElement(
+    '.movie-details__source-wide',
+    HTMLSourceElement,
+    fragment,
+  );
   wideSource.srcset = buildVariantSrcset(item.id, 'wide', WIDE_IMAGE_WIDTHS);
 
-  const squareSource = requireElement('.movie-details__source-square', HTMLSourceElement, fragment);
-  squareSource.srcset = buildVariantSrcset(item.id, 'square', SQUARE_IMAGE_WIDTHS);
+  const squareSource = requireElement(
+    '.movie-details__source-square',
+    HTMLSourceElement,
+    fragment,
+  );
+  squareSource.srcset = buildVariantSrcset(
+    item.id,
+    'square',
+    SQUARE_IMAGE_WIDTHS,
+  );
 
-  const image = requireElement('.movie-details__img', HTMLImageElement, fragment);
+  const image = requireElement(
+    '.movie-details__img',
+    HTMLImageElement,
+    fragment,
+  );
   image.width = 480;
   image.height = 480;
   image.src = buildVariantPath(item.id, 'square', 480);
   image.alt = item.posterAlt;
   setTransitionName(image, item.id);
 
-  requireElement('.movie-details__caption', HTMLElement, fragment)
-    .textContent = `Постер «${item.title}»`;
+  requireElement('.movie-details__caption', HTMLElement, fragment).textContent =
+    `Постер «${item.title}»`;
 
   const timeEl = document.createElement('time');
   timeEl.dateTime = item.releaseDate;
@@ -238,7 +262,7 @@ export function renderDetails(
 
   const durationEl = document.createElement('data');
   durationEl.value = String(item.duration);
-  durationEl.textContent = `${item.duration} хвилин`;
+  durationEl.textContent = `${String(item.duration)} хвилин`;
 
   let statusText = 'Недоступно';
   if (item.available) {
@@ -256,19 +280,37 @@ export function renderDetails(
     createSpecRow('Стан:', statusText),
   );
 
-  requireElement('.movie-details__description', HTMLParagraphElement, fragment)
-    .textContent = item.description;
-  requireElement('.data-table__caption', HTMLTableCaptionElement, fragment)
-    .textContent = `Порівняння видань «${item.title}»`;
+  requireElement(
+    '.movie-details__description',
+    HTMLParagraphElement,
+    fragment,
+  ).textContent = item.description;
+  requireElement(
+    '.data-table__caption',
+    HTMLTableCaptionElement,
+    fragment,
+  ).textContent = `Порівняння видань «${item.title}»`;
 
-  const tbody = requireElement('.data-table__body', HTMLTableSectionElement, fragment);
+  const tbody = requireElement(
+    '.data-table__body',
+    HTMLTableSectionElement,
+    fragment,
+  );
   const editionRows = item.editions.map(createEditionRow);
   tbody.replaceChildren(...editionRows);
 
-  const reviewsContainer = requireElement('.reviews-list', HTMLElement, fragment);
+  const reviewsContainer = requireElement(
+    '.reviews-list',
+    HTMLElement,
+    fragment,
+  );
   renderReviews(reviews, reviewsContainer);
 
-  const relatedList = requireElement('.related-list', HTMLUListElement, fragment);
+  const relatedList = requireElement(
+    '.related-list',
+    HTMLUListElement,
+    fragment,
+  );
   if (related.length === 0) {
     const emptyLi = document.createElement('li');
     emptyLi.className = 'catalog-list__empty';
@@ -277,7 +319,11 @@ export function renderDetails(
     emptyLi.append(emptyMsg);
     relatedList.replaceChildren(emptyLi);
   } else {
-    relatedList.replaceChildren(...related.map((other, index) => createCard(other, cardTemplate, '', false, index)));
+    relatedList.replaceChildren(
+      ...related.map((other, index) =>
+        createCard(other, cardTemplate, '', false, index),
+      ),
+    );
   }
 
   container.replaceChildren(fragment);

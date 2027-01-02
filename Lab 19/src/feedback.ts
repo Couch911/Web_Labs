@@ -10,7 +10,10 @@ import {
 
 const form = requireElement('#review-form', HTMLFormElement);
 const summaryEl = requireElement('#review .form__summary', HTMLElement);
-const successEl = requireElement('#review .form__success', HTMLParagraphElement);
+const successEl = requireElement(
+  '#review .form__success',
+  HTMLParagraphElement,
+);
 
 attachFormValidation(form, {
   rules: FEEDBACK_RULES,
@@ -30,7 +33,10 @@ form.addEventListener('submit', (event: SubmitEvent) => {
   }
 
   const feedback = formDataToFeedback(new FormData(form));
-  successEl.textContent = `Дякуємо за відгук! Оцінка: ${feedback.rating} з 5, рекомендація: ${feedback.recommend} з 10.`;
+  const ratingText = feedback.rating === null ? '—' : String(feedback.rating);
+  const recommendText =
+    feedback.recommend === null ? '—' : String(feedback.recommend);
+  successEl.textContent = `Дякуємо за відгук! Оцінка: ${ratingText} з 5, рекомендація: ${recommendText} з 10.`;
   successEl.hidden = false;
 
   form.reset();

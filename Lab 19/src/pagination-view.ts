@@ -6,7 +6,11 @@ function buildPageHref(query: CatalogQuery, page: number): string {
   return qs === '' ? 'index.html' : `?${qs}`;
 }
 
-function createPageLink(label: string, href: string, ariaLabel?: string): HTMLLIElement {
+function createPageLink(
+  label: string,
+  href: string,
+  ariaLabel?: string,
+): HTMLLIElement {
   const li = document.createElement('li');
   const link = document.createElement('a');
   link.className = 'pagination__link';
@@ -54,7 +58,11 @@ export function renderPagination(
 
   if (query.page > 1) {
     list.append(
-      createPageLink('Попередня', buildPageHref(query, query.page - 1), 'Попередня сторінка'),
+      createPageLink(
+        'Попередня',
+        buildPageHref(query, query.page - 1),
+        'Попередня сторінка',
+      ),
     );
   } else {
     list.append(createDisabledItem('Попередня'));
@@ -64,13 +72,23 @@ export function renderPagination(
     if (p === query.page) {
       list.append(createCurrentItem(p));
     } else {
-      list.append(createPageLink(String(p), buildPageHref(query, p), `Сторінка ${p}`));
+      list.append(
+        createPageLink(
+          String(p),
+          buildPageHref(query, p),
+          `Сторінка ${String(p)}`,
+        ),
+      );
     }
   }
 
   if (query.page < totalPages) {
     list.append(
-      createPageLink('Наступна', buildPageHref(query, query.page + 1), 'Наступна сторінка'),
+      createPageLink(
+        'Наступна',
+        buildPageHref(query, query.page + 1),
+        'Наступна сторінка',
+      ),
     );
   } else {
     list.append(createDisabledItem('Наступна'));
@@ -82,11 +100,11 @@ export function renderPagination(
 
 export function readLinkTarget(event: MouseEvent): number | null {
   if (
-    event.button !== 0
-    || event.ctrlKey
-    || event.metaKey
-    || event.shiftKey
-    || event.altKey
+    event.button !== 0 ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.altKey
   ) {
     return null;
   }

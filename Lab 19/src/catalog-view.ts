@@ -48,7 +48,10 @@ function createSkeletonCard(): HTMLLIElement {
 
   const body = document.createElement('div');
   body.className = 'card__body';
-  body.append(createSkeletonBox('skeleton-box--text'), createSkeletonBox('skeleton-box--short'));
+  body.append(
+    createSkeletonBox('skeleton-box--text'),
+    createSkeletonBox('skeleton-box--short'),
+  );
 
   const footer = document.createElement('div');
   footer.className = 'card__footer';
@@ -97,7 +100,7 @@ function updateResultsMessage(
   totalCount: number,
 ): void {
   const word = pluralize(totalCount, POSITION_FORMS);
-  statusEl.textContent = `Показано ${shownCount} з ${totalCount} ${word}`;
+  statusEl.textContent = `Показано ${String(shownCount)} з ${String(totalCount)} ${word}`;
 }
 
 function assertNever(value: never): never {
@@ -133,7 +136,11 @@ export function renderCatalogState(
         favorites,
       });
       renderStats(calculateStats(state.data.data), view.stats);
-      updateResultsMessage(view.status, state.data.data.length, state.data.total);
+      updateResultsMessage(
+        view.status,
+        state.data.data.length,
+        state.data.total,
+      );
       renderFavoritesCount(favorites.size, view.favoritesCounter);
       renderPagination(
         view.pagination,
@@ -150,7 +157,9 @@ export function renderCatalogState(
       view.stats.replaceChildren();
       view.emptyMessage.textContent = buildEmptyMessage(
         catalogQuery.query,
-        catalogQuery.category === 'all' ? '' : CATEGORY_LABELS[catalogQuery.category],
+        catalogQuery.category === 'all'
+          ? ''
+          : CATEGORY_LABELS[catalogQuery.category],
         0,
       );
       view.emptyBox.hidden = false;

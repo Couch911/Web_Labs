@@ -2,7 +2,9 @@ import type { ValidationContext, Validator } from './types/validation.js';
 import { getFields, isFormField, type FormField } from './form-fields.js';
 import { getNativeMessage } from './messages.js';
 
-export type RulesInput = Readonly<Record<string, readonly Validator[] | undefined>>;
+export type RulesInput = Readonly<
+  Record<string, readonly Validator[] | undefined>
+>;
 export type RuleMap = ReadonlyMap<string, readonly Validator[]>;
 
 export interface FieldError {
@@ -51,16 +53,20 @@ function getErrorContainer(field: FormField): Element | null {
 
 function getFieldLabel(field: FormField, form: HTMLFormElement): string {
   if (field.type === 'radio') {
-    const legend = field.closest('.form__fieldset')?.querySelector('.form__legend');
+    const legend = field
+      .closest('.form__fieldset')
+      ?.querySelector('.form__legend');
     if (legend !== null && legend !== undefined) {
-      return legend.textContent?.trim() ?? field.name;
+      const text = legend.textContent.trim();
+      return text === '' ? field.name : text;
     }
   }
 
   if (field.id) {
     const label = form.querySelector(`label[for="${CSS.escape(field.id)}"]`);
     if (label !== null) {
-      return label.textContent?.trim() ?? field.name;
+      const text = label.textContent.trim();
+      return text === '' ? field.name : text;
     }
   }
 
@@ -74,7 +80,7 @@ function getTargetId(field: FormField): string {
       return fieldset.id;
     }
   }
-  return field.id || '';
+  return field.id;
 }
 
 export function validateField(
@@ -135,7 +141,7 @@ export function clearFieldError(field: FormField): void {
 
 export function hasShownError(field: FormField): boolean {
   const errorEl = getErrorContainer(field);
-  return errorEl !== null && (errorEl.textContent ?? '') !== '';
+  return errorEl !== null && errorEl.textContent !== '';
 }
 
 export function renderErrorSummary(
@@ -150,7 +156,7 @@ export function renderErrorSummary(
 
   const title = document.createElement('p');
   title.className = 'form__summary-title';
-  title.textContent = `У формі є помилки: ${errors.length}`;
+  title.textContent = `У формі є помилки: ${String(errors.length)}`;
 
   const list = document.createElement('ul');
   list.className = 'form__summary-list';
@@ -177,7 +183,12 @@ function getValidatableFields(form: HTMLFormElement): FormField[] {
     if (el.disabled) {
       continue;
     }
-    if (el.type === 'hidden' || el.type === 'submit' || el.type === 'reset' || el.type === 'button') {
+    if (
+      el.type === 'hidden' ||
+      el.type === 'submit' ||
+      el.type === 'reset' ||
+      el.type === 'button'
+    ) {
       continue;
     }
     if (el.type === 'radio') {
@@ -256,9 +267,9 @@ export function attachFormValidation(
     if (dependentName !== undefined) {
       const dependentField = form.elements.namedItem(dependentName);
       if (
-        dependentField instanceof Element
-        && isFormField(dependentField)
-        && hasShownError(dependentField)
+        dependentField instanceof Element &&
+        isFormField(dependentField) &&
+        hasShownError(dependentField)
       ) {
         const depMessage = validateField(dependentField, ruleMap, getContext());
         if (depMessage !== '') {
@@ -275,7 +286,12 @@ export function attachFormValidation(
       return;
     }
     const field = event.target;
-    if (!field.name || field.type === 'checkbox' || field.type === 'radio' || field instanceof HTMLSelectElement) {
+    if (
+      !field.name ||
+      field.type === 'checkbox' ||
+      field.type === 'radio' ||
+      field instanceof HTMLSelectElement
+    ) {
       return;
     }
     checkSingleField(field);
@@ -286,7 +302,12 @@ export function attachFormValidation(
       return;
     }
     const field = event.target;
-    if (!field.name || field.type === 'checkbox' || field.type === 'radio' || field instanceof HTMLSelectElement) {
+    if (
+      !field.name ||
+      field.type === 'checkbox' ||
+      field.type === 'radio' ||
+      field instanceof HTMLSelectElement
+    ) {
       return;
     }
     if (hasShownError(field)) {
@@ -303,11 +324,11 @@ export function attachFormValidation(
       return;
     }
     if (
-      field.type === 'checkbox'
-      || field.type === 'radio'
-      || field instanceof HTMLSelectElement
-      || field.type === 'date'
-      || field.type === 'file'
+      field.type === 'checkbox' ||
+      field.type === 'radio' ||
+      field instanceof HTMLSelectElement ||
+      field.type === 'date' ||
+      field.type === 'file'
     ) {
       checkSingleField(field);
     }

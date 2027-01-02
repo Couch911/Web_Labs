@@ -25,6 +25,7 @@ function isSameValue(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters -- K узгоджує тип значення для одного ключа у patch та source
 function copyField<K extends keyof NewMovieItem>(
   patch: MovieItemPatch,
   source: NewMovieItem,

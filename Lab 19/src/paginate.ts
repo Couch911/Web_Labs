@@ -7,7 +7,9 @@ export function paginate<T>(
 ): Page<T> {
   const total = items.length;
   const pages = Math.max(1, Math.ceil(total / perPage));
-  const safeRequested = Number.isFinite(requestedPage) ? Math.trunc(requestedPage) : 1;
+  const safeRequested = Number.isFinite(requestedPage)
+    ? Math.trunc(requestedPage)
+    : 1;
   const page = Math.min(Math.max(1, safeRequested), pages);
   const start = (page - 1) * perPage;
 

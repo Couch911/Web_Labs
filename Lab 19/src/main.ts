@@ -36,7 +36,10 @@ const view: CatalogView = {
   cardTemplate: requireElement('#card-template', HTMLTemplateElement),
   stats: requireElement('.stats', HTMLDListElement),
   status: requireElement('.catalog-results', HTMLParagraphElement),
-  favoritesCounter: requireElement('.site-header__favorites', HTMLParagraphElement),
+  favoritesCounter: requireElement(
+    '.site-header__favorites',
+    HTMLParagraphElement,
+  ),
   emptyBox: requireElement('.catalog-empty', HTMLElement),
   emptyMessage: requireElement('.catalog-empty__message', HTMLParagraphElement),
   errorBox: requireElement('.catalog-error', HTMLElement),
@@ -50,13 +53,14 @@ const service = createService(
 );
 const nextSignal = createLatestRequest();
 
-let currentQuery: CatalogQuery = readCatalogQuery(
+let currentQuery = readCatalogQuery(
   new URLSearchParams(window.location.search),
 );
-let favorites: ReadonlySet<string> = loadFavorites(window.localStorage);
+let favorites = loadFavorites(window.localStorage);
 
 function showStorageWarning(): void {
-  view.notice.textContent = 'Не вдалося зберегти налаштування у сховищі браузера.';
+  view.notice.textContent =
+    'Не вдалося зберегти налаштування у сховищі браузера.';
   view.notice.hidden = false;
 }
 
@@ -116,18 +120,18 @@ async function loadCatalog(
     }
 
     if (pageData.data.length === 0) {
-      await updateWithTransition(() =>
-        renderCatalogState(view, { status: 'empty' }, currentQuery, favorites),
-      );
+      await updateWithTransition(() => {
+        renderCatalogState(view, { status: 'empty' }, currentQuery, favorites);
+      });
     } else {
-      await updateWithTransition(() =>
+      await updateWithTransition(() => {
         renderCatalogState(
           view,
           { status: 'success', data: pageData },
           currentQuery,
           favorites,
-        ),
-      );
+        );
+      });
     }
 
     if (focusHeading) {
@@ -229,12 +233,18 @@ window.addEventListener('storage', (event: StorageEvent) => {
 });
 
 window.addEventListener('popstate', () => {
-  const restored = readCatalogQuery(new URLSearchParams(window.location.search));
+  const restored = readCatalogQuery(
+    new URLSearchParams(window.location.search),
+  );
   fillFilterForm(filtersForm, restored);
   void loadCatalog(restored, { historyMode: 'none' });
 });
 
-initThemeSwitcher(window.localStorage, document.documentElement, showStorageWarning);
+initThemeSwitcher(
+  window.localStorage,
+  document.documentElement,
+  showStorageWarning,
+);
 renderFavoritesCount(favorites.size, view.favoritesCounter);
 showInitialNotice();
 fillFilterForm(filtersForm, currentQuery);

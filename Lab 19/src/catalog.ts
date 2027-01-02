@@ -9,7 +9,9 @@ export interface RenderCatalogOptions {
   favorites?: ReadonlySet<string>;
 }
 
-export function createEmptyState(options: RenderCatalogOptions = {}): HTMLLIElement {
+export function createEmptyState(
+  options: RenderCatalogOptions = {},
+): HTMLLIElement {
   const { totalCount = 0, query = '', categoryLabel = '' } = options;
 
   const item = document.createElement('li');
@@ -44,7 +46,10 @@ export function createEmptyState(options: RenderCatalogOptions = {}): HTMLLIElem
   return item;
 }
 
-export function renderCatalogError(container: HTMLElement, messageText: string): void {
+export function renderCatalogError(
+  container: HTMLElement,
+  messageText: string,
+): void {
   const item = document.createElement('li');
   item.className = 'catalog-list__empty';
 

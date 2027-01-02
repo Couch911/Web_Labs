@@ -45,7 +45,7 @@ export function renderFavoritesCount(
   counterElement: HTMLElement,
 ): void {
   const word = pluralize(count, POSITION_FORMS);
-  counterElement.textContent = `У вибраному: ${count} ${word}`;
+  counterElement.textContent = `У вибраному: ${String(count)} ${word}`;
 }
 
 export function updateFavoritesCounter(

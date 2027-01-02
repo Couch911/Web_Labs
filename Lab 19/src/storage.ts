@@ -10,7 +10,9 @@ export function isTheme(value: unknown): value is Theme {
 }
 
 function isStringArray(value: unknown): value is string[] {
-  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+  return (
+    Array.isArray(value) && value.every((item) => typeof item === 'string')
+  );
 }
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {

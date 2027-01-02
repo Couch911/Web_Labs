@@ -31,8 +31,14 @@ const notFoundEl = requireElement('.edit-not-found', HTMLElement);
 const summaryEl = requireElement('.form__summary', HTMLElement);
 const statusEl = requireElement('.form__status', HTMLElement);
 const requestErrorBox = requireElement('.form__request-error', HTMLElement);
-const requestErrorMessage = requireElement('.form__request-error .catalog-error__message', HTMLParagraphElement);
-const deleteBtn = requireElement('[data-action="open-delete"]', HTMLButtonElement);
+const requestErrorMessage = requireElement(
+  '.form__request-error .catalog-error__message',
+  HTMLParagraphElement,
+);
+const deleteBtn = requireElement(
+  '[data-action="open-delete"]',
+  HTMLButtonElement,
+);
 const deleteDialog = requireElement('#delete-dialog', HTMLDialogElement);
 
 const service = createService(
@@ -76,10 +82,10 @@ async function initEditPage(id: string): Promise<void> {
         () => service.getItem(id, AbortSignal.timeout(REQUEST_TIMEOUT_MS)),
         { attempts: 3, baseDelayMs: 500 },
       ),
-      retry(
-        () => service.getItems(AbortSignal.timeout(REQUEST_TIMEOUT_MS)),
-        { attempts: 3, baseDelayMs: 500 },
-      ),
+      retry(() => service.getItems(AbortSignal.timeout(REQUEST_TIMEOUT_MS)), {
+        attempts: 3,
+        baseDelayMs: 500,
+      }),
     ]);
 
     currentItem = loadedItem;
@@ -154,7 +160,12 @@ async function submitUpdate(): Promise<void> {
     }
   } finally {
     if (!form.hidden) {
-      setPending(form, statusEl, false, statusEl.textContent === 'Збереження…' ? '' : statusEl.textContent);
+      setPending(
+        form,
+        statusEl,
+        false,
+        statusEl.textContent === 'Збереження…' ? '' : statusEl.textContent,
+      );
     }
   }
 }

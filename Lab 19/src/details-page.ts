@@ -52,7 +52,10 @@ const view: DetailsView = {
   container: requireElement('#movie-details', HTMLElement),
   detailsTemplate: requireElement('#details-template', HTMLTemplateElement),
   cardTemplate: requireElement('#card-template', HTMLTemplateElement),
-  breadcrumbCurrent: requireElement('.breadcrumbs__item[aria-current="page"]', HTMLElement),
+  breadcrumbCurrent: requireElement(
+    '.breadcrumbs__item[aria-current="page"]',
+    HTMLElement,
+  ),
   reviewSection: requireElement('#review', HTMLElement),
 };
 
@@ -81,7 +84,6 @@ async function initDetailsPage(id: string): Promise<void> {
 
   renderDetailsState(view, { status: 'loading' }, retryLoad);
 
-  const start = performance.now();
   try {
     const data = await retry(
       () => loadDetails(service, id, AbortSignal.timeout(REQUEST_TIMEOUT_MS)),
@@ -93,8 +95,6 @@ async function initDetailsPage(id: string): Promise<void> {
 
     renderDetailsState(view, { status: 'success', data }, retryLoad);
     updateDetailsMetadata(data.item);
-    const elapsed = Math.round(performance.now() - start);
-    console.log(`Сторінку деталей завантажено за ${elapsed} мс`);
   } catch (error: unknown) {
     console.error(error);
     if (error instanceof NotFoundError) {
