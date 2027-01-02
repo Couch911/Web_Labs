@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- include: theme-script.html -->
     <meta name="description" content="Інформація про розробника каталогу, використані технології, відеопрезентація проєкту та відповіді на часті запитання (FAQ).">
     <link rel="canonical" href="https://kostiantyn-bondarenko.github.io/movie-catalog/about.html">
     <meta property="og:type" content="article">
@@ -29,28 +30,7 @@
 <body>
     <a class="skip-link" href="#main-content">Перейти до змісту</a>
 
-    <header class="site-header">
-        <div class="site-header__brand">
-            <img class="site-header__photo" src="photo.jpg" alt="Фото проекту" width="200" height="246" fetchpriority="high">
-            <div>
-                <p class="site-header__title"><strong>Бондаренко Костянтин</strong></p>
-                <p class="site-header__subtitle">Студент факультету ЕлІТ СумДУ. Розробник каталогу фільмів та серіалів.</p>
-            </div>
-        </div>
-        <button class="site-header__menu-button button button--secondary" type="button" popovertarget="site-nav">Меню</button>
-        <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
-            <h2 class="site-nav__heading">Головне меню</h2>
-            <ul class="site-nav__list">
-                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Головна (Каталог)</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="details.html">Деталі фільму (Інтерстеллар)</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт та FAQ</a></li>
-            </ul>
-        </nav>
-        <form class="site-header__search" action="index.html" method="get" role="search">
-            <input class="site-header__search-input" type="search" name="search" placeholder="Пошук у каталозі..." aria-label="Пошук у каталозі">
-            <button class="button button--primary" type="submit">Знайти</button>
-        </form>
-    </header>
+    <!-- include: site-header.html -->
 
     <nav class="page-nav" aria-label="На цій сторінці">
         <h2 class="page-nav__heading">Швидкий перехід:</h2>
@@ -118,18 +98,7 @@
         </section>
     </main>
 
-    <footer id="contacts" class="site-footer">
-        <h2>Контакти</h2>
-        <address>
-            Автор проєкту: Бондаренко Костянтин, <a href="mailto:emailforwork@example.com">emailforwork@example.com</a>
-        </address>
-        <nav aria-label="Службова навігація">
-            <ul class="site-footer__list">
-                <li><a class="site-footer__link" href="admin.html">Адміністрування</a></li>
-            </ul>
-        </nav>
-        <p>&copy; 2026 Бондаренко Костянтин. Сумський державний університет.</p>
-    </footer>
+    <!-- include: site-footer.html -->
 
     <script type="module" src="/src/about-page.ts"></script>
 </body>
